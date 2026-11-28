@@ -219,11 +219,17 @@ public abstract class Stage extends SystemComponent{
    //
    //
    //
-   protected List<FuelSystemData> monitorFuelSystem(){
-      System.out.println("*****************************************");
-      System.out.println("Stage:  Monitor Fuel System");
-      System.out.println("*****************************************");
-      return null;
+   protected FuelSystemData monitorFuelSystem(){
+      FuelSystemData data = null;
+      try{
+         data = (FuelSystemData)this.fuelSystem.monitor();
+      }
+      catch(NullPointerException npe){}
+      //Test Prints Remove
+      System.out.println("-----------------------------------------");
+      System.out.println("Stage:  Monitor Fuel System: "+data);
+      System.out.println("-----------------------------------------");
+      return data;
    }
 
    //
@@ -264,7 +270,7 @@ public abstract class Stage extends SystemComponent{
    protected void setFuelSystemData(){
       System.out.println("-----------------------------------------");
       System.out.println("\tStage:  setFuelSystemData()");
-      List<FuelSystemData> fsd = this.monitorFuelSystem();
+      FuelSystemData fsd = this.monitorFuelSystem();
       this.monitorable.addData("Fuel System",fsd);
       System.out.println("-----------------------------------------");
    }
