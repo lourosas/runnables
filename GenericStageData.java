@@ -55,6 +55,7 @@ public class GenericStageData extends StageData{
       this.weight(weight);
       this.engineData(engineData);
       this.fuelSystemData(fuelSystemData);
+      this.errors();
    }
 }
 //////////////////////////////////////////////////////////////////////

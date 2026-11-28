@@ -112,7 +112,6 @@ public class StageMonitorable implements Monitorable{
          double            mw = this._stageData.maxWeight();
          double           tol = this._stageData.tolerance();
          double           wgt = this._stageData.weight();
-         //List<EngineData> enl = this._stageData.engineData();
          FuelSystemData   fsd = this._stageData.fuelSystemData();
          if(enl == null){
             //If the data is null, clear out the Engine 

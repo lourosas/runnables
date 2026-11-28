@@ -207,6 +207,33 @@ public abstract class StageData{
    //
    //
    //
+   protected void errors(){
+      try{
+         Iterator<EngineData> it = this.engineData().iterator();
+         while(it.hasNext()){
+            EngineData ed = (EngineData)it.next();
+            if(ed.isError()){
+               if(!this.isError()){ this.isError(true); }
+               if(this.error() == null){ this.error(pd.error()); }
+               else{ this.error(this.error()+"\n"pd.error()); }
+            }
+         }
+      }
+      catch(NullPointerException npe){}
+      try{
+         FuelSystemData fsd = this.fuelSystemData();
+         if(fsd.isError()){
+            if(!this.isError()){ this.isError(true); }
+            if(this.error() == null){ this.error(fsd.error()); }
+            else{ this.error( this.error()+"\n"+fsd.error(); }
+         }
+      }
+      catch(NullPointerException npe){}
+   }
+
+   //
+   //
+   //
    protected void fuelSystemData(FuelSystemData data){
       if(data != null){
          this._fuelSystemData = data;

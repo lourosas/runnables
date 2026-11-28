@@ -181,6 +181,7 @@ public abstract class Tank extends SystemComponent{
       System.out.println("Tank:  Check Errors");
       if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
+            //This needs to be redone!!!
             this.checkInitializedStateErrors();
          }
       }

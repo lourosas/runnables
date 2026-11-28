@@ -26,6 +26,8 @@ public abstract class Stage extends SystemComponent{
    protected List<Engine> engines;
    protected FuelSystem   fuelSystem;
    protected int          stage;
+   protected double       lowerLimitWeight;
+   protected double       upperLimitWeight;
 
    //////////////////////////Public Methods///////////////////////////
 
@@ -127,64 +129,45 @@ public abstract class Stage extends SystemComponent{
    //
    //
    //
-   protected String checkEngineErrors(){
-      String error = null;
-      Iterator<Engine> it = this.engines.iterator();
-      try{
-         while(it.hasNext()){
-            EngineData data = (EngineData)it.next().monitor();
-            if(data.isError() && data.error() != null){
-               if(error == null){
-                  error = data.error();
-               }
-               else{
-                  error += "\n" + data.error();
-               }
-            }
-         }
-      }
-      catch(NullPointerException npe){
-         error = null;
-      }
-      catch(ClassCastException cce){
-         cce.printStackTrace();
-         System.exit(1);
-      }
-      return error;
-   }
-
-   //
-   //
-   //
    protected void checkErrors(){
-      String error    = null;
-      String pubError = null;
-      System.out.println("*****************************************");
+      String error = null;
+      System.out.println("-----------------------------------------");
       System.out.println("Stage:  Check Errors");
-      error = this.checkEngineErrors();
+      this.setLimits();
+      double ll = this.lowerLimitWeight;
+      double ul = this.upperLimitWeight;
+      error = this.checkWeight(ll,ul);
       if(error != null){
-         pubError = pubError != null ? pubError+"\n"+error : error;
-      }
-      error = this.checkFuelSystemErrors();
-      if(error != null){
-         pubError = pubError != null ? pubError+"\n"+error : error;
-      }
-      if(pubError != null){
-         this.monitorable.addError(pubError, false);
+         this.monitorable.addError(error, false);
          try{
-            this.publisher.publish(new RuntimeException(pubError));
+            this.publisher.publish(new RuntimeException(error));
          }
          catch(NullPointerException npe){}
       }
-      System.out.println("*****************************************");
+      System.out.println("-----------------------------------------");
    }
-
+   
    //
    //
    //
-   private String checkFuelSystemErrors(){
+   protected String checkWeight(double ll, double ul){
       String error = null;
-
+      StageData sd = null;
+      try{
+         synchronized(this.obj){
+            sd = (TankData)this.monitorable.monitor();
+            double weight = sd.weight();
+            if(weight < ll || weight > ul){
+               String we = String.format("%.2f",weight);
+               error = new String("Weight Error:  " + we);
+            }
+         }
+      }
+      catch(NullPointerException npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         Sytem.exit(1);
+      }
       return error;
    }
 
@@ -273,6 +256,25 @@ public abstract class Stage extends SystemComponent{
       FuelSystemData fsd = this.monitorFuelSystem();
       this.monitorable.addData("Fuel System",fsd);
       System.out.println("-----------------------------------------");
+   }
+
+   //
+   //
+   //
+   protected void setLimits(){
+      StageData data = null;
+      it(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            data = (StageData)this.initializable.initialized();
+            double tol = data.tolerance();
+            this.lowerLimitWeight = (tol)*data.dryWeight();
+            this.upperLimitWeight = (2-tol)*data.dryWeight();
+         }
+      }
+      else{
+         this.lowerLimitWeight = Double.NaN;
+         this.upperLimitWeight = Double.NaN;
+      }
    }
 
    /////////////////SystemComponent Protected Methods/////////////////
