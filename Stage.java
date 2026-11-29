@@ -139,11 +139,13 @@ public abstract class Stage extends SystemComponent{
       error = this.checkWeight(ll,ul);
       if(error != null){
          //Preserve the other errors from the Engines and Fuel Sys.
-         this.monitorable.addError(error, true);
-         try{
-            this.publisher.publish(new RuntimeException(error));
+         synchronized(this.obj){
+            this.monitorable.addError(error, true);
+            try{
+               this.publisher.publish(new RuntimeException(error));
+            }
+            catch(NullPointerException npe){}
          }
-         catch(NullPointerException npe){}
       }
       System.out.println("-----------------------------------------");
    }
@@ -246,7 +248,9 @@ public abstract class Stage extends SystemComponent{
    protected void setEngineData(){
       System.out.println("-----------------------------------------");
       System.out.println("\tStage:  setEngineData()");
-      this.monitorable.addData("Engines", this.monitorEngines());
+      synchronized(this.obj){
+         this.monitorable.addData("Engines", this.monitorEngines());
+      }
       System.out.println("-----------------------------------------");
    }
 
@@ -256,8 +260,10 @@ public abstract class Stage extends SystemComponent{
    protected void setFuelSystemData(){
       System.out.println("-----------------------------------------");
       System.out.println("\tStage:  setFuelSystemData()");
-      FuelSystemData fsd = this.monitorFuelSystem();
-      this.monitorable.addData("Fuel System",fsd);
+      synchronized(this.obj){
+         FuelSystemData fsd = this.monitorFuelSystem();
+         this.monitorable.addData("Fuel System",fsd);
+      }
       System.out.println("-----------------------------------------");
    }
 
