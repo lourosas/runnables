@@ -135,6 +135,7 @@ public class StageDataFeeder implements DataFeeder, Runnable{
          cce.printStackTrace();
          System.exit(1);
       }
+      //Get rid of this type of calculation, and go to another way
       if(this._stateSubstate.state() == INIT){
          wgt = this.calculateInitializedWeight();
       }

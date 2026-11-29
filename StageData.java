@@ -214,8 +214,8 @@ public abstract class StageData{
             EngineData ed = (EngineData)it.next();
             if(ed.isError()){
                if(!this.isError()){ this.isError(true); }
-               if(this.error() == null){ this.error(pd.error()); }
-               else{ this.error(this.error()+"\n"pd.error()); }
+               if(this.error() == null){ this.error(ed.error()); }
+               else{ this.error(this.error()+"\n"+ed.error()); }
             }
          }
       }
@@ -225,7 +225,7 @@ public abstract class StageData{
          if(fsd.isError()){
             if(!this.isError()){ this.isError(true); }
             if(this.error() == null){ this.error(fsd.error()); }
-            else{ this.error( this.error()+"\n"+fsd.error(); }
+            else{ this.error(this.error()+"\n"+fsd.error()); }
          }
       }
       catch(NullPointerException npe){}

@@ -138,7 +138,8 @@ public abstract class Stage extends SystemComponent{
       double ul = this.upperLimitWeight;
       error = this.checkWeight(ll,ul);
       if(error != null){
-         this.monitorable.addError(error, false);
+         //Preserve the other errors from the Engines and Fuel Sys.
+         this.monitorable.addError(error, true);
          try{
             this.publisher.publish(new RuntimeException(error));
          }
@@ -155,7 +156,7 @@ public abstract class Stage extends SystemComponent{
       StageData sd = null;
       try{
          synchronized(this.obj){
-            sd = (TankData)this.monitorable.monitor();
+            sd = (StageData)this.monitorable.monitor();
             double weight = sd.weight();
             if(weight < ll || weight > ul){
                String we = String.format("%.2f",weight);
@@ -166,7 +167,7 @@ public abstract class Stage extends SystemComponent{
       catch(NullPointerException npe){}
       catch(ClassCastException cce){
          cce.printStackTrace();
-         Sytem.exit(1);
+         System.exit(1);
       }
       return error;
    }
@@ -195,7 +196,9 @@ public abstract class Stage extends SystemComponent{
       }
       catch(NullPointerException npe){}
       //Test Prints--remove
-      System.out.println("Stage: monitorEngines: "+data);
+      System.out.println("-----------------------------------------");
+      System.out.println("\tStage: monitorEngines: "+data);
+      System.out.println("-----------------------------------------");
       return data;
    }
 
@@ -210,7 +213,7 @@ public abstract class Stage extends SystemComponent{
       catch(NullPointerException npe){}
       //Test Prints Remove
       System.out.println("-----------------------------------------");
-      System.out.println("Stage:  Monitor Fuel System: "+data);
+      System.out.println("\tStage:  Monitor Fuel System: "+data);
       System.out.println("-----------------------------------------");
       return data;
    }
@@ -263,7 +266,7 @@ public abstract class Stage extends SystemComponent{
    //
    protected void setLimits(){
       StageData data = null;
-      it(this.getStateSubstate() != null){
+      if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
             data = (StageData)this.initializable.initialized();
             double tol = data.tolerance();

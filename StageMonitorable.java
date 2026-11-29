@@ -147,6 +147,40 @@ public class StageMonitorable implements Monitorable{
       catch(NullPointerException npe){}
    }
 
+   //
+   //
+   //
+   public void setUpFuelSystemData(Object data){
+      FuelSystemData fsd = null;
+      try{
+         double            dw = this._stageData.dryWeight();
+         double            dm = this._stageData.dryMass();
+         String           err = this._stageData.error();
+         long             mod = this._stageData.model();
+         boolean          isE = this._stageData.isError();
+         int              sgn = this._stageData.stageNumber();
+         int              nme = this._stageData.numberOfEngines();
+         double            lm = this._stageData.loadedMass();
+         double            mw = this._stageData.maxWeight();
+         double           tol = this._stageData.tolerance();
+         double           wgt = this._stageData.weight();
+         List<EngineData> edl = this._stageData.engineData();
+         if(fsd != null){
+            try{
+               fsd = (FuelSystemData)data;
+            }
+            catch(ClassCastException cce){
+               cce.printStackTrace();
+               System.exit(1);
+            }
+         }
+         StageData sd = new GenericStageData(dw,dm,err,mod,isE,sgn,
+                                             nme,lm,mw,tol,wgt,edl,
+                                             fsd);
+      }
+      catch(NullPointerException npe){}
+   }
+
    ////////////////Monitorable Interface Implementation///////////////
    //
    //
@@ -171,7 +205,10 @@ public class StageMonitorable implements Monitorable{
          //Set up the Engine Data...
          this.setUpEngineData(data);
       }
-      else if(type.toUpperCase().contains("FUEL SYSTEM")){}
+      else if(type.toUpperCase().contains("FUEL SYSTEM")){
+         //Set up the Fuel System Data...
+         this.setUpFuelSystemData(data);
+      }
    }
 
    //
