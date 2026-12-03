@@ -185,10 +185,13 @@ public abstract class Rocket extends SystemComponent{
    //
    //
    //
-   protected void monitorPayload(){
+   protected PayloadData monitorPayload(){
+      //TBD!!!  To work on next!!!
+      PayloadData data = null;
       System.out.println("*****************************************");
       System.out.println("Rocket:  Monitor Payload");
       System.out.println("*****************************************");
+      return data;
    }
 
    //
@@ -214,24 +217,48 @@ public abstract class Rocket extends SystemComponent{
    //
    //
    //
-   protected void monitorStages(){
-      System.out.println("*****************************************");
-      System.out.println("Rocket:  Monitor Stages");
-      Iterator<Stage> it = this.stages.iterator();
+   protected List<StageData> monitorStages(){
+      List<StageData> data = new LinkedList<StageData>();
       try{
-         //TBD
+         Iterator<Stage> it = this.stages.iterator();
          while(it.hasNext()){
-            StageData data = (StageData)it.next().monitor();
-            synchronized(this.obj){
-               //Account for the Add...TBD
-               this.monitorable.addData("Stage Data", data);
-            }
+            data.add((StageData)(it.next().monitor()));
          }
       }
       catch(ClassCastException cce){}
+      //Test Prints--remove
+      System.out.println("*****************************************");
+      System.out.println("\tRocket:  Monitor Stages");
+      System.out.println("*****************************************");
+      return data;
+   }
+
+   //
+   //
+   //
+   protected void setPayloadData(){
+      System.out.println("*****************************************");
+      System.out.println("\tRocket:  setPayloadData()");
+      synchronized(this.obj){
+         this.monitorable.addData("Payload", this.monitorPayload());
+      }
       System.out.println("*****************************************");
    }
 
+   //
+   //
+   //
+   protected void setStagesData(){
+      System.out.println("*****************************************");
+      System.out.println("\tRocket:  setStageData()");
+      synchronized(this.obj){
+         this.monitorable.addData("Stages", this.monitorStages());
+      }
+      System.out.println("*****************************************");
+   }
+
+
+   /////////////////SystemComponents Protected Methods////////////////
    //
    //
    //

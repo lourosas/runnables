@@ -128,6 +128,16 @@ public class RocketMonitorable implements Monitorable{
       catch(ClassCastException cce){}
    }
 
+   //
+   //
+   //
+   private void setUpStageData(Object data){
+      //Test Prints--REMOVE
+      System.out.println("#########################################");
+      System.out.println("Rocket Monitorable:  " + data);
+      System.out.println("#########################################");
+   }
+
    ////////////////Monitorable Interface Implementation///////////////
    //
    //
@@ -153,8 +163,9 @@ public class RocketMonitorable implements Monitorable{
       //Continue on...
       //
       if(type.toUpperCase().contains("STAGE")){
-         //TBD...set the Stage Data!!
+         this.setUpStageData(data);
       }
+      else if(type.toUpperCase().contains("CAPSULE")){}
    }
 
    //
