@@ -116,9 +116,6 @@ public class StageMonitorable implements Monitorable{
          double           wgt = this._stageData.weight();
          FuelSystemData   fsd = this._stageData.fuelSystemData();
          if(enl == null){
-            //If the data is null, clear out the Engine 
-            //data:  adding fresh data...do not append the data to
-            //the Engine Data List
             if(data == null){
                //set the List to Null
                enl = null;

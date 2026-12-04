@@ -77,6 +77,31 @@ public class RocketMonitorable implements Monitorable{
    //
    //
    //
+   private List<StageData> convertToStageDataList(Object data){
+      List<StageData> sdl = null;
+      try{
+         if(data instanceof List<?> rawList){
+            sdl = new LinkedList<StageData>();
+            Iterator<?> it = rawList.iterator();
+            while(it.hasNext()){
+               Object obj = it.next();
+               try{
+                  sdl.add((StageData)obj);
+               }
+               catch(ClassCastException cce){
+                  System.out.println(cce);
+                  System.exit(1);
+               }
+            }
+         }
+      }
+      catch(NullPointerException npe){}
+      return sdl;
+   }
+
+   //
+   //
+   //
    private void setData(String type, Object data){
       String inputType = type.toUpperCase();
       if(inputType.contains("ERROR")){
@@ -84,6 +109,10 @@ public class RocketMonitorable implements Monitorable{
             this.setError(data);
          }
       }
+      else if(inputType.contains("STAGE")){
+         this.setUpStageData(data);
+      }
+      else if(inputType.contains("CAPSULE")){}
    }
 
    //
@@ -98,9 +127,7 @@ public class RocketMonitorable implements Monitorable{
             }
          }
          else{
-            synchronized(this._obj){
-               this.setError(data);
-            }
+            this.setError(data);
          }
       }
    }
@@ -123,7 +150,9 @@ public class RocketMonitorable implements Monitorable{
          double  tol         = this._rocketData.tolerance();
          RocketData rd       = new GenericRocketData(mod,stg,stgs,ew,
                                             lw,cw,isE,err,pd,lst,tol);
-         this._rocketData = rd;
+         synchronized(this._obj){
+            this._rocketData = rd;
+         }
       }
       catch(ClassCastException cce){}
    }
@@ -132,10 +161,48 @@ public class RocketMonitorable implements Monitorable{
    //
    //
    private void setUpStageData(Object data){
-      //Test Prints--REMOVE
-      System.out.println("#########################################");
-      System.out.println("Rocket Monitorable:  " + data);
-      System.out.println("#########################################");
+      List<StageData> sdl = this.convertToStageDataList(data);
+      try{
+         String      mod  = this._rocketData.model();
+         int         stg  = this._rocketData.currentStage();
+         int        stgs  = this._rocketData.numberOfStages();
+         double       ew  = this._rocketData.emptyWeight();
+         double       lw  = this._rocketData.loadedWeight();
+         double       cw  = this._rocketData.calculatedWeight();
+         boolean     isE  = this._rocketData.isError();
+         String      err  = this._rocketData.error();
+         PayloadData  pd  = this._rocketData.payloadData();
+         double      tol  = this._rocketData.tolerance();
+         if(sdl == null){
+            if(data == null){
+               //Set the List to null
+               sdl = null;
+            }
+            else{
+               StageData sd = null;
+               try{
+                  sd = (StageData)data;
+               }
+               catch(ClassCastException cce){
+                  cce.printStackTrace();
+                  System.exit(1);
+               }
+               try{
+                  sdl.add(sd);
+               }
+               catch(NullPointerException npe){
+                  sdl = new LinkedList<StageData>();
+                  sdl.add(sd);
+               }
+            }
+         }
+         RocketData rd = new GenericRocketData(mod,stg,stgs,ew,lw,cw,
+                                               isE,err,pd, sdl,tol);
+         synchronized(this._obj){
+            this._rocketData = rd;
+         }
+      }
+      catch(NullPointerException npe){}
    }
 
    ////////////////Monitorable Interface Implementation///////////////
@@ -151,7 +218,7 @@ public class RocketMonitorable implements Monitorable{
       catch(ClassCastException cce){
          //This print out is probably going to stay
          cce.printStackTrace();
-         this._rocketData = null;
+         System.exit(1);
       }
    }
 
@@ -159,13 +226,7 @@ public class RocketMonitorable implements Monitorable{
    //
    //
    public void addData(String type, Object data){
-      RocketData rd = null;
-      //Continue on...
-      //
-      if(type.toUpperCase().contains("STAGE")){
-         this.setUpStageData(data);
-      }
-      else if(type.toUpperCase().contains("CAPSULE")){}
+      this.setData(type, data);
    }
 
    //
