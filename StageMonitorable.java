@@ -92,7 +92,9 @@ public class StageMonitorable implements Monitorable{
       FuelSystemData   fsd = this._stageData.fuelSystemData();
       StageData sd = new GenericStageData(dw,dm,err,mod,isE,sgn,nme,
                                           lm,mw,tol,wgt,enl,fsd);
-      this._stageData = sd;
+      synchronized(this._obj){
+         this._stageData = sd;
+      }
    }
 
    //This is definitely going to want to change!! To handle a List
@@ -142,7 +144,9 @@ public class StageMonitorable implements Monitorable{
          StageData sd = new GenericStageData(dw,dm,err,mod,isE,sgn,
                                              nme,lm,mw,tol,wgt,enl,
                                              fsd);
-         this._stageData = sd;
+         synchronized(this._obj){
+            this._stageData = sd;
+         }
       }
       catch(NullPointerException npe){}
    }
@@ -165,7 +169,7 @@ public class StageMonitorable implements Monitorable{
          double           tol = this._stageData.tolerance();
          double           wgt = this._stageData.weight();
          List<EngineData> edl = this._stageData.engineData();
-         if(fsd != null){
+         if(data != null){
             try{
                fsd = (FuelSystemData)data;
             }
@@ -177,6 +181,9 @@ public class StageMonitorable implements Monitorable{
          StageData sd = new GenericStageData(dw,dm,err,mod,isE,sgn,
                                              nme,lm,mw,tol,wgt,edl,
                                              fsd);
+         synchronized(this._obj){
+            this._stageData = sd;
+         }
       }
       catch(NullPointerException npe){}
    }
