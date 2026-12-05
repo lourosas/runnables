@@ -207,6 +207,16 @@ implements Runnable{
    //
    //
    //
+   private void monitorPayload(){
+      //TEST PRINTS-->REMOVE
+      System.out.println("////////////////////////////////////////");
+      System.out.println("Launch System Zero:  Monitor Payload");
+      System.out.println("////////////////////////////////////////");
+   }
+
+   //
+   //
+   //
    private void monitorRocket(){
       try{
          RocketData rocketData = null;
@@ -255,6 +265,7 @@ implements Runnable{
             if(check){
                this.monitorRocket();
                this.monitorLaunchPlatform();
+               this.monitorPayload();
                check = false;
             }
             Thread.sleep(1);
