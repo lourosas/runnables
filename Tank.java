@@ -22,8 +22,14 @@ import java.io.*;
 import rosas.lou.runnables.*;
 
 public abstract class Tank extends SystemComponent{
-   protected int  stage;
-   protected int  number;
+   protected int     stage;
+   protected int     number;
+   protected double  lowerLimitCapacity;
+   protected double  upperLimitCapacity;
+   protected double  lowerLimitER;
+   protected double  upperLimitER;
+   protected double  lowerLimitTemp;
+   protected double  upperLimitTemp;
 
    /////////////////SystemComponent Methods Overrides/////////////////
    //
@@ -179,12 +185,7 @@ public abstract class Tank extends SystemComponent{
       //reflect the Stability of the System...
       System.out.println("-----------------------------------------");
       System.out.println("Tank:  Check Errors");
-      if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() == INIT){
-            //This needs to be redone!!!
-            this.checkInitializedStateErrors();
-         }
-      }
+      this.setLimits();
       System.out.println("-----------------------------------------");
    }
 
@@ -253,25 +254,42 @@ public abstract class Tank extends SystemComponent{
       if(this.isSimulation){
          System.out.println("--------------------------------------");
          System.out.println("Tank:  Monitor Tank");
-         synchronized(this.obj){
-            try{
-               //The Monitor runs off its own Thread...so will have
-               //the Monitor will have to grab its own lock to
-               //ensure no race condition...
-               TankData data = null;
-               data = (TankData)this.dataFeeder.monitor();
+         try{
+            //The Monitor runs off its own Thread...so will have
+            //the Monitor will have to grab its own lock to
+            //ensure no race condition...
+            TankData data = null;
+            data = (TankData)this.dataFeeder.monitor();
+            synchronized(this.obj){
                this.monitorable.addData(data);
             }
-            catch(ClassCastException cce){
-               cce.printStackTrace();
-               System.exit(1);
-            }
+         }
+         catch(ClassCastException cce){
+            cce.printStackTrace();
+            System.exit(1);
          }
          System.out.println("--------------------------------------");
       }
       else{}
    }
 
+   //
+   //
+   //
+   protected void setLimits(){
+      TankData data = null;
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            this.lowerLimitCapacity = 0.;
+            this.upperLimitCapacity = 0.001;
+            this.lowerLimitER = this.lowerLimitCapacity;
+            this.upperLimitER = this.upperLimitCapacity;
+            
+         }
+      }
+   }
+
+   /////////////////SystemComponents Protected Methods////////////////
    //
    //
    //

@@ -32,6 +32,13 @@ public class GenericTank extends Tank implements Runnable{
       stage  = -1;
       number = -1;
       obj    = null;
+
+      lowerLimitCapacity = Double.NaN;
+      upperLimitCapacity = Double.NaN;
+      lowerLimitTemp     = Double.NaN;
+      upperLimitTemp     = Double.NaN;
+      lowerLimitER       = Double.NaN;
+      upperLimitER       = Double.NaN;
    };
 
    ///////////////////////////Constructor/////////////////////////////
