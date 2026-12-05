@@ -168,8 +168,6 @@ public class GenericRocket extends Rocket implements  Runnable{
               System.out.print("Rocket: ");
               System.out.println(Thread.currentThread().getId());
               this.monitorRocket();
-              //this.monitorStages();
-              //this.monitorPayload();
               this.setStagesData();
               this.setPayloadData();
               this.checkErrors();

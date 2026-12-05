@@ -26,6 +26,8 @@ import rosas.lou.clock.*;
 public abstract class Rocket extends SystemComponent{
    protected List<Stage> stages  = null;
    protected Payload     payload = null;
+   protected double      lowerLimitWeight = Double.NaN;
+   protected double      upperLimitWeight = Double.NaN;
    //////////////////////////Public Methods///////////////////////////
    //
    //
@@ -114,11 +116,10 @@ public abstract class Rocket extends SystemComponent{
          //Notify the Observers
          this.publisher.publish(rocketData);
       }
-      catch(NullPointerException npe){
-         //npe.printStackTrace();
-      }
+      catch(NullPointerException npe){}
       catch(ClassCastException cce){
-         //cce.printStackTrace();
+         cce.printStackTrace();
+         System.exit(1);
       }
       System.out.println("*****************************************");
       System.out.println("Rocket:  Alert Subscribers");
@@ -129,14 +130,47 @@ public abstract class Rocket extends SystemComponent{
    //
    //
    protected void checkErrors(){
+      String error = null;
       System.out.println("*****************************************");
       System.out.println("Rocket:  Check Errors");
-      if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() == INIT){
-            this.checkInitializedStateErrors();
+      this.setLimits();
+      double ll = this.lowerLimitWeight;
+      double ul = this.upperLimitWeight;
+      error = this.checkWeight(ll,ul);
+      if(error != null){
+         synchronized(this.obj){
+            this.monitorable.addError(error, true);
+            try{
+               this.publisher.publish(new RuntimeException(error));
+            }
+            catch(NullPointerException npe){}
          }
       }
       System.out.println("*****************************************");
+   }
+
+   //
+   //
+   //
+   protected String checkWeight(double ll, double ul){
+      String error  = null;
+      RocketData rd = null;
+      try{
+         synchronized(this.obj){
+            rd = (RocketData)this.monitorable.monitor();
+            double weight = rd.calculatedWeight();
+            if(weight < ll || weight > ul){
+               String we = String.format("%.2f",weight);
+               error = new String("Weight Error: " + we);
+            }
+         }
+      }
+      catch(NullPointerException npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      return error;
    }
 
    //For the Rocket, honestly, just want to check for the Calculated
@@ -231,6 +265,25 @@ public abstract class Rocket extends SystemComponent{
       System.out.println("\tRocket:  Monitor Stages");
       System.out.println("*****************************************");
       return data;
+   }
+
+   //
+   //
+   //
+   protected void setLimits(){
+      RocketData data = null;
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            data = (RocketData)this.initializable.initialized();
+            double tol = data.tolerance();
+            this.lowerLimitWeight = (tol)*data.emptyWeight();
+            this.upperLimitWeight = (2-tol)*data.emptyWeight();
+         }
+      }
+      else{
+         this.lowerLimitWeight = Double.NaN;
+         this.lowerLimitWeight = Double.NaN;
+      }
    }
 
    //
