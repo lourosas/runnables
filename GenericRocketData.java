@@ -53,6 +53,7 @@ public class GenericRocketData extends RocketData{
       this.payloadData(payloadData);
       this.stages(stages);
       this.tolerance(tolerance);
+      this.errors();
    }
 }
 //////////////////////////////////////////////////////////////////////

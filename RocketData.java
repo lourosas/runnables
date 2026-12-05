@@ -203,6 +203,33 @@ public abstract class RocketData{
    //
    //
    //
+   protected void errors(){
+      try{
+         Iterator<StageData> it = this.stages().iterator();
+         while(it.hasNext()){
+            StageData sd = (StageData)it.next();
+            if(sd.isError()){
+               if(!this.isError()){ this.isError(true); }
+               if(this.error() == null){ this.error(sd.error()); }
+               else{ this.error(this.error()+"\n"+sd.error()); }
+            }
+         }
+      }
+      catch(NullPointerException npe){}
+      try{
+         PayloadData pd = this.payloadData();
+         if(pd.isError()){
+            if(!this.isError()){ this.isError(true); }
+            if(this.error() == null){ this.error(pd.error()); }
+            else{ this.error(this.error()+"\n"+pd.error()); }
+         }
+      }
+      catch(NullPointerException npe){}
+   }
+
+   //
+   //
+   //
    protected void isError(boolean isError){
       this._isError = isError;
    }
