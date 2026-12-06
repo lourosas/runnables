@@ -183,40 +183,37 @@ public abstract class Tank extends SystemComponent{
       //Empty Rate...
       //the Derived values of Mass Loss Rate and current weight will
       //reflect the Stability of the System...
+      double ll       = Double.NaN;
+      double ul       = Double.NaN;
+      String error    = null;
+      String pubError = null;
       System.out.println("-----------------------------------------");
       System.out.println("Tank:  Check Errors");
       this.setLimits();
-      System.out.println("-----------------------------------------");
-   }
-
-   //
-   //
-   //
-   protected void checkInitializedStateErrors(){
-      double lowerLimit   = 0.;
-      double upperLimit   = 0.001;
-      String error        = null;
-      String pubError     = null;
-      System.out.println("-----------------------------------------");
-      System.out.println("Tank: Check Initialized State Errors");
-      error = this.checkCapacity(lowerLimit,upperLimit);
+      ll = this.lowerLimitCapacity;
+      ul = this.upperLimitCapacity;
+      error = this.checkCapacity(ll,ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
-      error = this.checkEmptyRate(lowerLimit,upperLimit);
+      ll = this.lowerLimitER;
+      ul = this.upperLimitER;
+      error = this.checkEmptyRate(ll,ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
-      lowerLimit = 273.15;
-      upperLimit = 373.15;
-      error = this.checkTemperature(lowerLimit,upperLimit);
+      ll = this.lowerLimitTemp;
+      ul = this.upperLimitTemp;
+      error = this.checkTemperature(ll,ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       if(pubError != null){
-         this.monitorable.addError(pubError, false);
          try{
-            this.publisher.publish(new RuntimeException(pubError));
+            synchronized(this.obj){
+               this.monitorable.addError(pubError,false);
+               this.publisher.publish(new RuntimeException(pubError));
+            }
          }
          catch(NullPointerException npe){}
       }
@@ -284,7 +281,8 @@ public abstract class Tank extends SystemComponent{
             this.upperLimitCapacity = 0.001;
             this.lowerLimitER = this.lowerLimitCapacity;
             this.upperLimitER = this.upperLimitCapacity;
-            
+            this.lowerLimitTemp = 273.15; //0 deg C
+            this.upperLimitTemp = 373.15; //100 deg C
          }
       }
    }
