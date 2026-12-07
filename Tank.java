@@ -274,7 +274,6 @@ public abstract class Tank extends SystemComponent{
    //
    //
    protected void setLimits(){
-      TankData data = null;
       if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
             this.lowerLimitCapacity = 0.;

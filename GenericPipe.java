@@ -30,10 +30,14 @@ public class GenericPipe extends Pipe implements Runnable{
       _kill      = false;
       _rt0       = null;
 
-      obj        = null;
-      stage      = -1;
-      tankNumber = -1;
-      number     = -1;
+      obj            = null;
+      stage          = -1;
+      tankNumber     = -1;
+      number         = -1;
+      lowerLimitFR   = Double.NaN;
+      upperLimitFR   = Double.NaN;
+      lowerLimitTemp = Double.NaN;
+      upperLimitTemp = Double.NaN;
    };
 
    ///////////////////////////Constructor/////////////////////////////

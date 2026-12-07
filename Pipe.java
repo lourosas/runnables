@@ -22,10 +22,14 @@ import java.io.*;
 import rosas.lou.runnables.*;
 
 public abstract class Pipe extends SystemComponent{
-   protected int stage;
-   protected int tankNumber;
+   protected int    stage;
+   protected int    tankNumber;
    //From a Tank--the number of pipes = number of Engines in Stage
-   protected int number;  //The Pipe number to the engine
+   protected int    number;  //The Pipe number to the engine
+   protected double lowerLimitFR;
+   protected double upperLimitFR;
+   protected double lowerLimitTemp;
+   protected double upperLimitTemp;
 
    /////////////////SystemComponents Methods Overrides////////////////
    //
@@ -128,15 +132,32 @@ public abstract class Pipe extends SystemComponent{
       //What needs checking?
       //Flow Rate
       //Temperature
+      double ll       = Double.NaN;
+      double ul       = Double.NaN;
+      String error    = null;
+      String pubError = null;
       System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       System.out.println("Pipe:  Check Errors");
-      /*
-      if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() == INIT){
-            this.checkInitializedStateErrors();
-         }
+      this.setLimits();
+      ll    = this.lowerLimitFR;
+      ul    = this.upperLimitFR;
+      error = this.checkFlowRate(ll,ul);
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
-      */
+      ll    = this.lowerLimitTemp;
+      ul    = this.upperLimitTemp;
+      error = this.checkTemperature(ll,ul);
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      if(pubError != null){
+         try{
+            this.monitorable.addError(pubError,false);
+            this.publisher.publish(new RuntimeException(pubError));
+         }
+         catch(NullPointerException npe){}
+      }
       System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
@@ -162,38 +183,6 @@ public abstract class Pipe extends SystemComponent{
          System.exit(1);
       }
       return error;
-   }
-
-   //
-   //
-   //
-   protected void checkInitializedStateErrors(){
-      double lowerLimit = 0.;
-      double upperLimit = 0.001;
-      String error      = null;
-      String pubError   = null;
-      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
-      System.out.println("Pipe: Check Initialized State Errors");
-      error = this.checkFlowRate(lowerLimit, upperLimit);
-      if(error != null){
-         pubError = (pubError != null) ? pubError+"\n"+error : error;
-      }
-      lowerLimit = 273.15;
-      upperLimit = 373.15;
-      error = this.checkTemperature(lowerLimit, upperLimit);
-      if(error != null){
-         pubError = (pubError != null) ? pubError+"\n"+error : error;
-      }
-      if(pubError != null){
-         synchronized(this.obj){
-            this.monitorable.addError(error, false);
-            try{
-               this.publisher.publish(new RuntimeException(pubError));
-            }
-            catch(NullPointerException npe){}
-         }
-      }
-      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
    //
@@ -244,6 +233,20 @@ public abstract class Pipe extends SystemComponent{
          System.out.println("++++++++++++++++++++++++++++++++++++++");
       }
       else{}
+   }
+
+   //
+   //
+   //
+   protected void setLimits(){
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            this.lowerLimitFR   = 0.;
+            this.upperLimitFR   = 0.001;
+            this.lowerLimitTemp = 273.15;  //0   deg C
+            this.upperLimitTemp = 373.15;  //100 deg C
+         }
+      }
    }
 
    /////////////////SystemComponents Protected Methods////////////////
