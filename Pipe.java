@@ -112,8 +112,10 @@ public abstract class Pipe extends SystemComponent{
          else{
             pipeData = (PipeData)this.initializable.initialized();
          }
-         //Notity the Subscribers
-         this.publisher.publish(pipeData);
+         synchronized(this.obj){
+            //Notity the Subscribers
+            this.publisher.publish(pipeData);
+         }
       }
       catch(NullPointerException npe){}
       catch(ClassCastException cce){
@@ -152,9 +154,12 @@ public abstract class Pipe extends SystemComponent{
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       if(pubError != null){
+         String err = pubError;
          try{
-            this.monitorable.addError(pubError,false);
-            this.publisher.publish(new RuntimeException(pubError));
+            synchronized(this.obj){
+               this.monitorable.addError(pubError,false);
+               this.publisher.publish(new RuntimeException(err));
+            }
          }
          catch(NullPointerException npe){}
       }
