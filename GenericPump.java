@@ -30,9 +30,13 @@ public class GenericPump extends Pump implements Runnable{
       _kill      = false;
       _rt0       = null;
 
-      obj        = null;
-      stage      = -1;
-      tankNumber = -1;
+      lowerLimitPR   = Double.NaN;
+      upperLimitPR   = Double.NaN;
+      lowerLimitTemp = Double.NaN;
+      upperLimitTemp = Double.NaN;
+      obj            = null;
+      stage          = -1;
+      tankNumber     = -1;
    };
 
    ////////////////////////////Constructor////////////////////////////

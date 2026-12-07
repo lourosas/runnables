@@ -22,8 +22,12 @@ import java.io.*;
 import rosas.lou.runnables.*;
 
 public abstract class Pump extends SystemComponent{
-   protected int stage;
-   protected int tankNumber;
+   protected int    stage;
+   protected int    tankNumber;
+   protected double lowerLimitPR;
+   protected double upperLimitPR;
+   protected double lowerLimitTemp;
+   protected double upperLimitTemp;
 
    //////////////////SystemComponents Methods Overrides///////////////
    //
@@ -122,44 +126,35 @@ public abstract class Pump extends SystemComponent{
       //What needs checking??
       //Pump Rate
       //Temperature (should indicate the temp of the fuel)
+      double ll       = Double.NaN;
+      double ul       = Double.NaN;
+      String error    = null;
+      String pubError = null;
       System.out.println("/////////////////////////////////////////");
       System.out.println("\tPump:  Check Errors");
-      if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() == INIT){
-            this.checkInitializedStateErrors();
-         }
-      }
-      System.out.println("/////////////////////////////////////////");
-   }
-
-   //
-   //
-   //
-   protected void checkInitializedStateErrors(){
-      double lowerLimit = 0.;
-      double upperLimit = 0.001;
-      String error      = null;
-      String pubError   = null;
-      System.out.println("/////////////////////////////////////////");
-      System.out.println("Pump: Check Initialized State Errors");
-      error = this.checkPumpRate(upperLimit, lowerLimit);
+      this.setLimits();
+      ll = this.lowerLimitPR;
+      ul = this.upperLimitPR;
+      error = this.checkPumpRate(ll, ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
-      lowerLimit = 273.15;
-      upperLimit = 373.15;
-      error = this.checkTemperature(lowerLimit, upperLimit);
+      ll    = this.lowerLimitTemp;
+      ul    = this.upperLimitTemp;
+      error = this.checkTemperature(ul, ll);
+      //error = this.checkTemperature(ll, ul);
+      System.out.println(error);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       if(pubError != null){
-         synchronized(this.obj){
-            this.monitorable.addError(error, false);
-            try{
+         try{
+            synchronized(this.obj){
+               this.monitorable.addError(pubError,false);
                this.publisher.publish(new RuntimeException(pubError));
             }
-            catch(NullPointerException npe){}
          }
+         catch(NullPointerException npe){}
       }
       System.out.println("/////////////////////////////////////////");
    }
@@ -195,9 +190,12 @@ public abstract class Pump extends SystemComponent{
       String error = null;
       PumpData  pd = null;
       try{
+         System.out.println("Lower Temp:  "+ll);
+         System.out.println("Upper Temp:  "+ul);
          synchronized(this.obj){
             pd = (PumpData)this.monitorable.monitor();
             double temp = pd.temperature();
+            System.out.println("Temp:  "+temp);
             if(temp < ll || temp > ul){
                String tme = String.format("%.2f", temp);
                error = new String("Temperature Error: " + tme);
@@ -236,6 +234,20 @@ public abstract class Pump extends SystemComponent{
          System.out.println("//////////////////////////////////////");
       }
       else{}
+   }
+
+   //
+   //
+   //
+   protected void setLimits(){
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() != null){
+            this.lowerLimitPR   = 0.;
+            this.upperLimitPR   = 0.001;
+            this.lowerLimitTemp = 273.15;//0   Deg C
+            this.upperLimitTemp = 373.15;//100 Deg C
+         }
+      }
    }
 
    /////////////////SystemComponents Protected Methods////////////////
