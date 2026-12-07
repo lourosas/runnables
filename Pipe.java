@@ -130,11 +130,13 @@ public abstract class Pipe extends SystemComponent{
       //Temperature
       System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       System.out.println("Pipe:  Check Errors");
+      /*
       if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
             this.checkInitializedStateErrors();
          }
       }
+      */
       System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
