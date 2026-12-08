@@ -141,17 +141,17 @@ public abstract class Pump extends SystemComponent{
       }
       ll    = this.lowerLimitTemp;
       ul    = this.upperLimitTemp;
-      error = this.checkTemperature(ul, ll);
-      //error = this.checkTemperature(ll, ul);
-      System.out.println(error);
+      error = this.checkTemperature(ll, ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       if(pubError != null){
          try{
             synchronized(this.obj){
+               System.out.println(pubError);
                this.monitorable.addError(pubError,false);
                this.publisher.publish(new RuntimeException(pubError));
+               System.out.println(pubError);
             }
          }
          catch(NullPointerException npe){}
@@ -190,12 +190,9 @@ public abstract class Pump extends SystemComponent{
       String error = null;
       PumpData  pd = null;
       try{
-         System.out.println("Lower Temp:  "+ll);
-         System.out.println("Upper Temp:  "+ul);
          synchronized(this.obj){
             pd = (PumpData)this.monitorable.monitor();
             double temp = pd.temperature();
-            System.out.println("Temp:  "+temp);
             if(temp < ll || temp > ul){
                String tme = String.format("%.2f", temp);
                error = new String("Temperature Error: " + tme);

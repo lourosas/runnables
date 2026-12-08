@@ -106,7 +106,7 @@ public class PumpMonitorable implements Monitorable{
    //
    //
    public void addError(String error, boolean toAppend){
-      this.setData("errer",error,toAppend);
+      this.setData("error",error,toAppend);
    }
 
    //
