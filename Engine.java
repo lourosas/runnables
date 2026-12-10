@@ -207,10 +207,6 @@ public abstract class Engine extends SystemComponent{
    //
    //
    protected String checkFuelFlowRate(){
-      System.out.println("Lower Limit: "+this.lowerLimitER);
-      System.out.println("Upper Limit: "+this.upperLimitER);
-      System.out.println("Lower Limit: "+this.lowerLimitFFR);
-      System.out.println("Upper Limit: "+this.upperLimitFFR);
       double ll = this.lowerLimitFFR;
       double ul = this.upperLimitFFR;
       return this.checkFuelFlowRate(ll, ul);
@@ -239,44 +235,6 @@ public abstract class Engine extends SystemComponent{
       }
       return error;
    }
-
-
-
-   //
-   //
-   //
-   /*
-   protected void checkInitializedStateErrors(){
-      double lowerLimit = 0.;
-      double upperLimit =0.001;
-      String error      = null;
-      String pubError   = null;
-      System.out.println("***************************************");
-      System.out.println("Engine: Check Initialized State Errors");
-      error = this.checkExhaustFlowRate(lowerLimit,upperLimit);
-      if(error != null){
-         pubError = pubError != null ? pubError+"\n"+error : error;
-      }
-      error = this.checkFuelFlowRate(lowerLimit, upperLimit);
-      if(error != null){
-         pubError = pubError != null ? pubError+"\n"+error : error;
-      }
-      lowerLimit = 273.15;
-      upperLimit = 373.15;
-      error = this.checkTemperature(lowerLimit, upperLimit);
-      if(error != null){
-         pubError = pubError != null ? pubError+"\n"+error : error;
-      }
-      if(pubError != null){
-         this.monitorable.addError(error,false);
-         try{
-            this.publisher.publish(new RuntimeException(pubError));
-         }
-         catch(NullPointerException npe){}
-      }
-      System.out.println("***************************************");
-   }
-   */
 
    //
    //
