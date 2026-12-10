@@ -133,11 +133,18 @@ public abstract class Engine extends SystemComponent{
    protected void checkErrors(){
       System.out.println("**************************************");
       System.out.println("Engine:  Check Errors");
+      //Check the Exhaust Flow Rate
+      //Check the Fuel Flow Rate
+      //Check the Temperature
+      //LOCK TO ENSURE NO RACE CONDITIONS!!!
+      this.setLimits();
+      /*
       if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
             this.checkInitializedStateErrors();
          }
       }
+      */
       System.out.println("**************************************");
    }
 
@@ -196,7 +203,7 @@ public abstract class Engine extends SystemComponent{
    //
    protected void checkInitializedStateErrors(){
       double lowerLimit = 0.;
-      double upperLimit = 0.001;
+      double upperLimit =0.001;
       String error      = null;
       String pubError   = null;
       System.out.println("***************************************");
@@ -271,7 +278,13 @@ public abstract class Engine extends SystemComponent{
       }
       else{}
    }
+   
+   //
+   //
+   //
+   protected void setLimits(){}
 
+   /////////////////SystemComponents Protected Methods////////////////
    //
    //
    //
