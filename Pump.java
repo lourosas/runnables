@@ -148,7 +148,6 @@ public abstract class Pump extends SystemComponent{
       if(pubError != null){
          try{
             synchronized(this.obj){
-               System.out.println(pubError);
                this.monitorable.addError(pubError,false);
                this.publisher.publish(new RuntimeException(pubError));
                System.out.println(pubError);
