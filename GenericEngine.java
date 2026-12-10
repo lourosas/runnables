@@ -33,9 +33,12 @@ public class GenericEngine extends Engine implements Runnable{
       engine          = -1;
       obj             = null;
       stage           = -1;
-      exhaustFlowRate = Double.NaN;
-      fuelFlowRate    = Double.NaN;
-      temperature     = Double.NaN;
+      lowerLimitER    = Double.NaN;
+      upperLimitER    = Double.NaN;
+      lowerLimitFFR   = Double.NaN;
+      upperLimitFFR   = Double.NaN;
+      lowerLimitTemp  = Double.NaN;
+      upperLimitTemp  = Double.NaN;
    };
 
    ///////////////////////////Constructor/////////////////////////////

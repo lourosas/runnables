@@ -150,7 +150,6 @@ public abstract class Pump extends SystemComponent{
             synchronized(this.obj){
                this.monitorable.addError(pubError,false);
                this.publisher.publish(new RuntimeException(pubError));
-               System.out.println(pubError);
             }
          }
          catch(NullPointerException npe){}
@@ -237,7 +236,7 @@ public abstract class Pump extends SystemComponent{
    //
    protected void setLimits(){
       if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() != null){
+         if(this.getStateSubstate().state() == INIT){
             this.lowerLimitPR   = 0.;
             this.upperLimitPR   = 0.001;
             this.lowerLimitTemp = 273.15;//0   Deg C

@@ -25,9 +25,15 @@ import java.io.IOException;
 public abstract class Engine extends SystemComponent{
    protected int    engine;            //Engine Number
    protected int    stage;             //Stage
-   protected double exhaustFlowRate;
-   protected double fuelFlowRate;
-   protected double temperature;
+   protected double lowerLimitER;      //Lower Limit Exhaust Flow Rate
+   protected double upperLimitER;
+   protected double lowerLimitFFR;
+   protected double upperLimitFFR;
+   protected double lowerLimitTemp;
+   protected double upperLimitTemp;
+   //protected double exhaustFlowRate;
+   //protected double fuelFlowRate;
+   //protected double temperature;
 
    /////////////////SystemComponent Methods Overrides/////////////////
    //
@@ -131,6 +137,8 @@ public abstract class Engine extends SystemComponent{
    //
    //
    protected void checkErrors(){
+      String error      = null;
+      String pubError   = null;
       System.out.println("**************************************");
       System.out.println("Engine:  Check Errors");
       //Check the Exhaust Flow Rate
@@ -138,14 +146,37 @@ public abstract class Engine extends SystemComponent{
       //Check the Temperature
       //LOCK TO ENSURE NO RACE CONDITIONS!!!
       this.setLimits();
-      /*
-      if(this.getStateSubstate() != null){
-         if(this.getStateSubstate().state() == INIT){
-            this.checkInitializedStateErrors();
-         }
+      error = this.checkExhaustFlowRate();
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
-      */
+      error = this.checkFuelFlowRate();
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      error = this.checkTemperature();
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      if(pubError != null){
+         try{
+            synchronized(this.obj){
+               this.monitorable.addError(pubError, false);
+               this.publisher.publish(new RuntimeException(pubError));
+            }
+         }
+         catch(NullPointerException npe){}
+      }
       System.out.println("**************************************");
+   }
+
+   //
+   //
+   //
+   protected String checkExhaustFlowRate(){
+      double ll = this.lowerLimitER;
+      double ul = this.upperLimitER;
+      return this.checkExhaustFlowRate(ll,ul);
    }
 
    //Input:  Lower Limit, Upper Limit
@@ -157,10 +188,10 @@ public abstract class Engine extends SystemComponent{
       try{
          synchronized(this.obj){
             ed = (EngineData)this.monitorable.monitor();
-            this.exhaustFlowRate = ed.exhaustFlowRate();
-            if(this.exhaustFlowRate<ll || this.exhaustFlowRate>ul){
-               String efr=String.format("%.4f",this.exhaustFlowRate);
-               error = new String("Exhaust Flow Rate Error:  "+efr);
+            double efr = ed.exhaustFlowRate();
+            if(efr < ll || efr > ul){
+               String err = String.format("%.4f",efr);
+               error = new String("Exhaust Flow Rate Error:  "+ err);
             }
          }
       }
@@ -170,6 +201,19 @@ public abstract class Engine extends SystemComponent{
          System.exit(1);
       }
       return error;
+   }
+
+   //
+   //
+   //
+   protected String checkFuelFlowRate(){
+      System.out.println("Lower Limit: "+this.lowerLimitER);
+      System.out.println("Upper Limit: "+this.upperLimitER);
+      System.out.println("Lower Limit: "+this.lowerLimitFFR);
+      System.out.println("Upper Limit: "+this.upperLimitFFR);
+      double ll = this.lowerLimitFFR;
+      double ul = this.upperLimitFFR;
+      return this.checkFuelFlowRate(ll, ul);
    }
 
    //
@@ -181,10 +225,10 @@ public abstract class Engine extends SystemComponent{
       try{
          synchronized(this.obj){
             ed = (EngineData)this.monitorable.monitor();
-            this.fuelFlowRate = ed.fuelFlowRate();
-            if(this.fuelFlowRate<ll || this.fuelFlowRate>ul){
-               String ffr = String.format("%.4f", this.fuelFlowRate);
-               error = new String("Fuel Flow Rate Error: "+ffr);
+            double ffr = ed.fuelFlowRate();
+            if(ffr < ll || ffr > ul){
+               String err = String.format("%.4f", ffr);
+               error = new String("Fuel Flow Rate Error: "+err);
             }
          }
       }
@@ -201,6 +245,7 @@ public abstract class Engine extends SystemComponent{
    //
    //
    //
+   /*
    protected void checkInitializedStateErrors(){
       double lowerLimit = 0.;
       double upperLimit =0.001;
@@ -231,6 +276,16 @@ public abstract class Engine extends SystemComponent{
       }
       System.out.println("***************************************");
    }
+   */
+
+   //
+   //
+   //
+   protected String checkTemperature(){
+      double ll = this.lowerLimitTemp;
+      double ul = this.upperLimitTemp;
+      return this.checkTemperature(ll, ul);
+   }
    
    //
    //
@@ -241,9 +296,9 @@ public abstract class Engine extends SystemComponent{
       try{
          synchronized(this.obj){
             ed = (EngineData)this.monitorable.monitor();
-            this.temperature = ed.temperature();
-            if(this.temperature < ll || this.temperature > ul){
-               String tem = String.format("%.2f", this.temperature);
+            double temperature = ed.temperature();
+            if(temperature < ll || temperature > ul){
+               String tem = String.format("%.2f", temperature);
                error = new String("Temperature Error: "+tem);
             }
          }
@@ -282,7 +337,19 @@ public abstract class Engine extends SystemComponent{
    //
    //
    //
-   protected void setLimits(){}
+   protected void setLimits(){
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            this.lowerLimitER     = 0.;
+            this.upperLimitER     = 0.001;
+            this.lowerLimitFFR    = this.lowerLimitER;
+            this.upperLimitFFR    = this.upperLimitER;
+            this.lowerLimitTemp   = 273.15;//0   Deg C
+            this.upperLimitTemp   = 373.15;//100 Deg C
+         }
+      }
+
+   }
 
    /////////////////SystemComponents Protected Methods////////////////
    //
