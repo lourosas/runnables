@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper]{article}
+\usepackage{latexsym}
+\usepackage{amsbsy}
+\usepackage{graphicx}
+\begin{document}
+\noindent
+\textbf{Use Case 2:  Monitor Launch Platform}\\
+\textbf{Scenario SC1:  }\textit{Initialize Launch Platform}\\
+\textbf{Scope:  }Launch Mission\\
+\textbf{Primary Actor:  }Flight Director\\
+\textbf{Related Use Cases:  }\textit{Use Case 2.1 Monitor Rocket
+Hold}\\
+\textbf{Stake Holders \& Interests:}
+\begin{itemize}
+   \item Flight Director:  Wants to set up a Launch by Setting all the
+      Launch Parameters and Sub-Systems including
+      \begin{itemize}
+         \item Rocket
+         \item Capsule
+         \item Launching Platform
+         \item Launching Mechanism(s)
+      \end{itemize}
+   \item Engineers/Technicians: Wants to monitor the Launch Platform
+\end{itemize}
+\textbf{Pre-Conditions:  }The Mission System is running and ready to 
+monitor Launch Platform and Rocket Holds.\\
+\textbf{Post-Conditions:  }The Launch Platform is initialized with the
+appropriate parametric data.  The Rocket Hold(s) on the Launch
+Platform are initialized with the appropriate parametric data.\\\\
+\textbf{Flow of Events:}\\
+\begin{tabular}{|p{5.75cm}|p{5.75cm}|}\hline
+   \textbf{Flight Director}&\textbf{System}\\\hline
+   1.  Enter the Mission Parameters File &\\\hline
+   &2.  Opens Mission Parameters File\\\hline
+   &3.  Reads the Parameters File\\\hline
+   &4.  Initialize the Launch Platform with the appropriate Parameter
+        data\\\hline
+   &5.  Initializes each of the Rocket Holds on the Platform 
+        \textit{(See Use Case 2.1 The System Shall Monitor each
+        Rocket Hold)}\\\hline
+   &6.  Alerts Flight Director of the Platform Initialization 
+        Status\\\hline
+   &7.  Periodically queries the Launch Platform for status\\\hline
+   &8.  Periodically queries the Rocket Holds \textbf{or} each
+        Rocket Hold returns its status (See \textit{Use Case
+        2.1 Monitor Rocket Hold})\\\hline
+   &9.  Measures the Rocket weight\\\hline
+   &10. Alerts Flight Director of the Current Status\\\hline
+\end{tabular}\\\\
+\textbf{Extensions (or Alternative Flows):}
+\begin{itemize}
+   \item[2a.]If there is an error in opening the Parameters file,
+      then the System alerts the Flight Director of the error.
+      The Flight Director either choses another Parameters file or
+      aborts the Mission.
+   \item[3a.]If the System cannot read the Parameters file, then the
+      System alerts the Flight Director of the error. The Flight
+      Director either choses another Parameters file or aborts
+      the Mission.
+   \item[5a.]If the Rocket Holds are not initialized, then the
+      System alerts the Flight Director of the error.  The Flight
+      Director either choses another Parameter file, or aborts the
+      Mission. (See \textit{Use Case 2.1 The System Shall Monitor each
+      Rocket Hold}).
+   \item[6a.]If Platform Initialization returns an error, then the
+      System alerts the Flight Director of the Error.  The Flight
+      Director makes the decision to abort the Mission or continue.
+   \item[7a.]If the Launch Platform returns a monitoring error, then
+      the System alerts the Flight Director of the Error(s).  The
+      Flight Director makes the choice to continue or abort the
+      Mission.
+   \item[8a.]If the Rocket holds return an Error, then the System
+      alerts the Flight Director of the Error(s) (See \textit{Use
+      Case 2.1 The System Sholl Monitor each Rocket Hold}, Then the
+      Flight Director makes the choice to continue or abort the
+      Mission.
+   \item[9a.]If, for the current state, there is a Rocket Weight
+      Error, then the Flight Director decides to conintue or abort the
+      Mission.
+\end{itemize}
+\textbf{Special Requirements:}
+\begin{itemize}
+   \item None
+\end{itemize}
+\textbf{Technology \& Variations List:}
+\begin{itemize}
+   \item The Rocket Platform Status shall be included in the Platform
+      Staus.
+   \item Both monitoring and periodic updating of the Platform and the
+      Rocket Holds shall be implemented.
+\end{itemize}
+\textbf{Frequency of Occurrence:}
+\begin{itemize}
+   \item Every time a planned Mission is exercised or simulated.
+\end{itemize}
+\textbf{Open Issues:}
+\begin{itemize}
+   \item None
+\end{itemize}
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
