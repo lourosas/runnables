@@ -1,0 +1,83 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper]{article}
+\usepackage{latexsym}
+\usepackage{amsbsy}
+\usepackage{graphicx}
+\begin{document}
+\noindent
+\textbf{Use Case 1:  Initialize Launch}\\
+\textbf{Scenario FD2: }\textit{Initialize Launch Platform}\\
+\textbf{Scope: }Launch Mission\\
+\textbf{Primary Actor: }Flight Director\\
+\textbf{Related Use Cases: }None\\
+\textbf{Stake Holders \& Intererests:}
+\begin{itemize}
+   \item Flight Director:  Wants to initialize the Launch Platform in
+      preparation for a launch
+   \item Engineers/Technicians:  Wants to monitor Launch Platform
+      initialization
+\end{itemize}
+\textbf{Pre-Conditions: }The Launch System is started, the Launch
+Platform is un-initialized.\\
+\textbf{Post-Conditions: }The Launch Platform and its components are
+initialized with the proper parameters.  The System is monitoring
+the Launch Platform\\
+\textbf{Flow of Events}\\
+\begin{tabular}{|p{5.75cm}|p{5.75cm}|}\hline
+   \textbf{Flight Director}&\textbf{System}\\\hline
+   1.  Enter the Mission Parameters File&\\\hline
+   &2. Send the Mission Parameters File to the Launch 
+       Platform\\\hline
+   &3. (Launch Platform)Opens the Mission Parameters File\\\hline
+   &4. Read the Mission Paremeters File\\\hline
+   &5. Initialize the Components (Rocket Hold(s))\\\hline
+   &6. Alerts the Flight Director of the Initialization
+       Status\\\hline
+   &7. Periodically queries the Components \textbf{or} each Component
+       pushes their Status update\\\hline
+   &8. Alerts the Flight Director and other Stack Holders of the
+       querried data\\\hline
+\end{tabular}\\\\
+\textbf{Extensions (or Alternative Flows):}
+\begin{itemize}
+   \item[3a.]If the (Launch Platform)System is unable to open the
+      Parameters file, then the System alerts the Flight Director of
+      the error:  indicating unable to open the Parameters file.
+      The Flight Director either choses another Parameters file or
+      aborts the Mission.
+   \item[4a.]If the System is unable to read the Parameters file,
+      then the System alerts the Flight Director of the error:
+      indicating unable to read the Parameters file.  The Flight
+      Director either choses another Parameter file or aborts the
+      Mission.
+   \item[5a.]If the Components are unable to initialize via the
+      Parameters file, then the System alerts the Flight Director of
+      the error:  Indicating the inability to open/read the
+      Parameters file.  The Flight Director either choses to abort
+      the Mission, or open another Parameters file.
+   \item[7a.]If the Components or Platform returns an error, then the
+      System alerts the Flight Director of the Error.  The Flight
+      Director makes the decision to either abort the Mission or
+      continue.
+\end{itemize}
+\textbf{Special Requirements:}
+\begin{itemize}
+   \item None
+\end{itemize}
+\textbf{Technology \& Variations List:}
+\begin{itemize}
+   \item The Querry state of the Components and data shall be
+      included in the data returned to the Stake Holders.
+   \item The Components will alert their error in separate error
+      messages along with the composite error Rocket message.
+\end{itemize}
+\textbf{Frequency of Occurrence:}
+\begin{itemize}
+   \item Every time a Mission is exercized or simulated.
+\end{itemize}
+\textbf{Open Issues:}
+\begin{itemize}
+   \item None
+\end{itemize}
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
