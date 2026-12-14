@@ -1,0 +1,38 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper]{article}
+\usepackage{latexsym}
+\usepackage{amsbsy}
+\usepackage{graphicx}
+\begin{document}
+\noindent
+\textbf{Use Case 1:  Initialize Launch}\\
+\textbf{Scenario FD1: }\textit{Initialize Rocket}\\
+\textbf{Scope:  }Launch Mission\\
+\textbf{Primary Actor:  }Flight Director\\
+\textbf{Related Use Cases:  }None\\
+\textbf{Stake Holders \& Interests:  }
+\begin{itemize}
+   \item Flight Director:  Wants to initialize the Rocket in
+      preperation for a launch
+   \item Engineers/Technicians:  Wants to monitor the Rocket
+      Initialization
+\end{itemize}
+\textbf{Pre-Conditions:  }The Launch System is started, the Rocket
+System is un-initialized\\
+\textbf{Post-Conditions: }The Rocket is Initialized with the proper
+parameters.  The System is monitoring the Rocket\\
+\textbf{Flow of Events:}\\
+\begin{tabular}{|p{5.75cm}|p{5.75cm}|}\hline
+   \textbf{Flight Director}&\textbf{System}\\\hline
+   1.  Enter the Mission Parameters File&\\\hline
+   &2. Send the Mission Parameters File to the Rocket\\\hline
+   &3. (Rocket)Opens the Mission Parameters File\\\hline
+   &4. Read the Mission Parameters File\\\hline
+   &5. Initialize the Components (Stage,Fuel System,Engine,Tank,
+       Pump, Pipe)\\\hline
+   &6. Alerts the Flight Director of the Initialization Status\\\hline
+   &7. Periodically queries the Sub-Systems \textbf{or} each Component
+       pushes their Status updates\\\hline
+\end{tabular}\\\\
+\end{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
