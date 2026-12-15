@@ -47,7 +47,6 @@ public abstract class FuelSystem extends SystemComponent{
    //
    //
    public void initializeComponent(String file)throws IOException{
-      System.out.println("Fuel System Initialize");
       if(this.initializable == null){
          int st  = this.stage;
          int egs = this.engines;
@@ -132,9 +131,6 @@ public abstract class FuelSystem extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
-      System.out.println("*****************************************");
-      System.out.println("Fuel System:  Alert Subscribers");
-      System.out.println("*****************************************");
    }
 
    //Nothing currently to do in this method...FuelSystemData is a
@@ -179,8 +175,6 @@ public abstract class FuelSystem extends SystemComponent{
    //
    //
    protected void monitorFuelSystem(){
-      System.out.println("*****************************************");
-      System.out.println("Fuel System:  Monitor Fuel System");
       if(this.isSimulation){
          try{
             FuelSystemData data = null;
@@ -193,7 +187,6 @@ public abstract class FuelSystem extends SystemComponent{
          }
       }
       else{}
-      System.out.println("*****************************************");
    }
 
    //
@@ -240,12 +233,9 @@ public abstract class FuelSystem extends SystemComponent{
    //
    //
    protected void setFuelSystemData(){
-      System.out.println("*****************************************");
-      System.out.println("Fuel System:  setFuelSystemData");
       this.monitorable.addData("Tanks", this.monitorTanks());
       this.monitorable.addData("Pumps", this.monitorPumps());
       this.monitorable.addData("Pipes", this.monitorPipes());
-      System.out.println("*****************************************");
    }
 
    /////////////////SystemComponent Protected Methods/////////////////

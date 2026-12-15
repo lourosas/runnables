@@ -53,7 +53,6 @@ public abstract class Engine extends SystemComponent{
    //
    //
    public void initializeComponent(String file)throws IOException{
-      System.out.println("Initialize Engine");
       if(this.initializable == null){
          int en = this.engine;
          int st = this.stage;
@@ -127,9 +126,6 @@ public abstract class Engine extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }   
-      System.out.println("*****************************************");
-      System.out.println("Engine:  Alert Subscribers");
-      System.out.println("*****************************************");
    }
 
 
@@ -139,8 +135,6 @@ public abstract class Engine extends SystemComponent{
    protected void checkErrors(){
       String error      = null;
       String pubError   = null;
-      System.out.println("**************************************");
-      System.out.println("Engine:  Check Errors");
       //Check the Exhaust Flow Rate
       //Check the Fuel Flow Rate
       //Check the Temperature
@@ -167,7 +161,6 @@ public abstract class Engine extends SystemComponent{
          }
          catch(NullPointerException npe){}
       }
-      System.out.println("**************************************");
    }
 
    //
@@ -274,8 +267,6 @@ public abstract class Engine extends SystemComponent{
    //
    protected void monitorEngine(){
       if(this.isSimulation){
-         System.out.println("++++++++++++++++++++++++++++++++++++++");
-         System.out.println("        Engine:  Monitor Engine");
          synchronized(this.obj){
             try{
                EngineData data = null;
@@ -287,7 +278,6 @@ public abstract class Engine extends SystemComponent{
                System.exit(1);
             }
          }
-         System.out.println("++++++++++++++++++++++++++++++++++++++");
       }
       else{}
    }
