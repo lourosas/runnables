@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<diagram program="umlet" version="${project.version}">
+<diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLActor</id>
     <coordinates>
       <x>0</x>
-      <y>0</y>
+      <y>20</y>
       <w>80</w>
       <h>120</h>
     </coordinates>
@@ -17,7 +17,7 @@ Director</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>30</x>
-      <y>30</y>
+      <y>50</y>
       <w>30</w>
       <h>740</h>
     </coordinates>
@@ -28,7 +28,7 @@ Director</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>250</x>
-      <y>0</y>
+      <y>20</y>
       <w>160</w>
       <h>50</h>
     </coordinates>
@@ -41,7 +41,7 @@ bg=orange</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>320</x>
-      <y>40</y>
+      <y>60</y>
       <w>30</w>
       <h>1190</h>
     </coordinates>
@@ -52,7 +52,7 @@ bg=orange</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>30</x>
-      <y>110</y>
+      <y>130</y>
       <w>320</w>
       <h>50</h>
     </coordinates>
@@ -65,7 +65,7 @@ initialize(file:String,isSimulation:boolean)
     <id>Relation</id>
     <coordinates>
       <x>320</x>
-      <y>120</y>
+      <y>140</y>
       <w>220</w>
       <h>50</h>
     </coordinates>
@@ -78,7 +78,7 @@ new GenericLaunchPlatform()	</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>520</x>
-      <y>120</y>
+      <y>140</y>
       <w>180</w>
       <h>50</h>
     </coordinates>
@@ -91,7 +91,7 @@ bg=red</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>160</y>
+      <y>180</y>
       <w>30</w>
       <h>1060</h>
     </coordinates>
@@ -102,7 +102,7 @@ bg=red</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>320</x>
-      <y>170</y>
+      <y>190</y>
       <w>310</w>
       <h>40</h>
     </coordinates>
@@ -114,7 +114,7 @@ initializeComponent(file:String)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>320</x>
-      <y>1100</y>
+      <y>1120</y>
       <w>310</w>
       <h>40</h>
     </coordinates>
@@ -125,8 +125,8 @@ IOException</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1500</x>
-      <y>0</y>
+      <x>1380</x>
+      <y>20</y>
       <w>160</w>
       <h>30</h>
     </coordinates>
@@ -136,8 +136,8 @@ IOException</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1570</x>
-      <y>20</y>
+      <x>1450</x>
+      <y>40</y>
       <w>30</w>
       <h>1230</h>
     </coordinates>
@@ -148,19 +148,19 @@ IOException</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>320</x>
-      <y>1120</y>
-      <w>1280</w>
+      <y>1140</y>
+      <w>1320</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 publish(:IOException)</panel_attributes>
-    <additional_attributes>1260.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>1300.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1690</x>
-      <y>0</y>
+      <x>1550</x>
+      <y>20</y>
       <w>130</w>
       <h>50</h>
     </coordinates>
@@ -172,8 +172,8 @@ bg=gray</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1750</x>
-      <y>40</y>
+      <x>1610</x>
+      <y>60</y>
       <w>30</w>
       <h>1200</h>
     </coordinates>
@@ -184,7 +184,7 @@ bg=gray</panel_attributes>
     <id>UMLFrame</id>
     <coordinates>
       <x>1570</x>
-      <y>1150</y>
+      <y>1170</y>
       <w>210</w>
       <h>70</h>
     </coordinates>
@@ -195,7 +195,7 @@ bg=gray</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1570</x>
-      <y>1180</y>
+      <y>1200</y>
       <w>210</w>
       <h>40</h>
     </coordinates>
@@ -207,8 +207,8 @@ update(:IOException)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>190</y>
-      <w>190</w>
+      <y>210</y>
+      <w>210</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -219,7 +219,7 @@ initialize(file:String)</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>790</x>
-      <y>230</y>
+      <y>250</y>
       <w>210</w>
       <h>50</h>
     </coordinates>
@@ -231,7 +231,7 @@ _:LaunchPlatformInitializable_</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>890</x>
-      <y>270</y>
+      <y>290</y>
       <w>30</w>
       <h>860</h>
     </coordinates>
@@ -241,33 +241,21 @@ _:LaunchPlatformInitializable_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>590</x>
-      <y>230</y>
-      <w>230</w>
+      <x>580</x>
+      <y>250</y>
+      <w>250</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 &lt;&lt;ctor&gt;&gt;
 new LaunchPlatformInitializable()</panel_attributes>
-    <additional_attributes>200.0;20.0;20.0;20.0</additional_attributes>
+    <additional_attributes>210.0;20.0;30.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>1080</y>
-      <w>320</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-IOException</panel_attributes>
-    <additional_attributes>10.0;20.0;300.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>600</x>
-      <y>280</y>
+      <y>300</y>
       <w>320</w>
       <h>40</h>
     </coordinates>
@@ -279,8 +267,8 @@ initialize(file:String)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>770</y>
-      <w>150</w>
+      <y>780</y>
+      <w>160</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -291,7 +279,7 @@ startThread()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>320</y>
+      <y>340</y>
       <w>350</w>
       <h>50</h>
     </coordinates>
@@ -303,10 +291,10 @@ new RocketHold()</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>600</x>
-      <y>310</y>
-      <w>810</w>
-      <h>260</h>
+      <x>590</x>
+      <y>330</y>
+      <w>1050</w>
+      <h>360</h>
     </coordinates>
     <panel_attributes>loop holds</panel_attributes>
     <additional_attributes/>
@@ -315,8 +303,8 @@ new RocketHold()</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>930</x>
-      <y>320</y>
-      <w>140</w>
+      <y>340</y>
+      <w>160</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>&lt;&lt;LaunchMechanism&gt;&gt;
@@ -328,7 +316,7 @@ bg=yellow</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>990</x>
-      <y>360</y>
+      <y>380</y>
       <w>30</w>
       <h>760</h>
     </coordinates>
@@ -339,7 +327,7 @@ bg=yellow</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>360</y>
+      <y>380</y>
       <w>420</w>
       <h>40</h>
     </coordinates>
@@ -351,8 +339,8 @@ initializeComponent(file:String)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>990</x>
-      <y>480</y>
-      <w>150</w>
+      <y>500</y>
+      <w>160</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -363,8 +351,8 @@ startThread()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>990</x>
-      <y>380</y>
-      <w>190</w>
+      <y>400</y>
+      <w>210</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -375,8 +363,8 @@ initialize(file:String)</panel_attributes>
     <id>UMLGeneric</id>
     <coordinates>
       <x>1190</x>
-      <y>400</y>
-      <w>210</w>
+      <y>420</y>
+      <w>230</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>&lt;&lt;Initializable&gt;&gt;
@@ -387,7 +375,7 @@ _:LaunchMechanismInitializable_</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1290</x>
-      <y>440</y>
+      <y>460</y>
       <w>30</w>
       <h>670</h>
     </coordinates>
@@ -397,33 +385,21 @@ _:LaunchMechanismInitializable_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>990</x>
-      <y>1050</y>
-      <w>330</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-IOException</panel_attributes>
-    <additional_attributes>10.0;20.0;310.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>970</x>
-      <y>410</y>
-      <w>260</w>
+      <x>960</x>
+      <y>430</y>
+      <w>280</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 &lt;&lt;ctor&gt;&gt;
 new LaunchMechanismInitializable()</panel_attributes>
-    <additional_attributes>220.0;20.0;30.0;20.0</additional_attributes>
+    <additional_attributes>230.0;20.0;40.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>990</x>
-      <y>450</y>
+      <y>470</y>
       <w>330</w>
       <h>40</h>
     </coordinates>
@@ -432,75 +408,192 @@ initialize(file:String)</panel_attributes>
     <additional_attributes>310.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>1060</x>
-      <y>580</y>
-      <w>190</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;Monitorable&gt;&gt;
-_:LaunchPlatformMonitorable_</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>600</x>
-      <y>570</y>
-      <w>480</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-&lt;&lt;ctor&gt;&gt;
-new LaunchPlatformMonitorable()</panel_attributes>
-    <additional_attributes>460.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
       <x>1150</x>
-      <y>620</y>
+      <y>770</y>
       <w>30</w>
-      <h>410</h>
+      <h>30</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;390.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>600</x>
-      <y>510</y>
+      <y>530</y>
       <w>420</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-data=monitor():LaunchPlatformData</panel_attributes>
+data=monitor():LaunchMechanismData</panel_attributes>
     <additional_attributes>400.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>990</x>
-      <y>530</y>
+      <y>550</y>
       <w>330</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-data=initialized():LaunchPlatformData</panel_attributes>
+data=initialized():LaunchMechanismData</panel_attributes>
     <additional_attributes>310.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>600</x>
-      <y>620</y>
-      <w>580</w>
+      <x>590</x>
+      <y>650</y>
+      <w>340</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-addData(data:List&lt;LaunchPlatformData&gt;)</panel_attributes>
-    <additional_attributes>560.0;20.0;10.0;20.0</additional_attributes>
+addData(:String,data:LaunchMechanismData)</panel_attributes>
+    <additional_attributes>310.0;20.0;20.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>600</x>
+      <y>570</y>
+      <w>880</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+publish(:Initializable)</panel_attributes>
+    <additional_attributes>860.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>1420</x>
+      <y>600</y>
+      <w>210</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>loop (Subscribers)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1450</x>
+      <y>630</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+update(:Initializable)</panel_attributes>
+    <additional_attributes>170.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>600</x>
+      <y>690</y>
+      <w>880</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+publish(:Initializable)</panel_attributes>
+    <additional_attributes>860.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>1430</x>
+      <y>720</y>
+      <w>200</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>loop (Subscribers)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1450</x>
+      <y>750</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+update(:Initializable)</panel_attributes>
+    <additional_attributes>170.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>320</x>
+      <y>820</y>
+      <w>310</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+data=monitor():LaunchPlatformData</panel_attributes>
+    <additional_attributes>290.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>600</x>
+      <y>840</y>
+      <w>320</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+data=initialized():LaunchPlatformData</panel_attributes>
+    <additional_attributes>300.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>320</x>
+      <y>860</y>
+      <w>1320</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+publish(:LaunchPlatformData)</panel_attributes>
+    <additional_attributes>1300.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>1430</x>
+      <y>890</y>
+      <w>210</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>loop (Subscribers)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1450</x>
+      <y>920</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+update(:Initializable)</panel_attributes>
+    <additional_attributes>170.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>550</x>
+      <y>960</y>
+      <w>870</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>ref
+--
+MonitorInitLaunchPlatformSequenceDiagram</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>
