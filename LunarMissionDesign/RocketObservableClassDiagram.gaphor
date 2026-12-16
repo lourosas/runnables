@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<gaphor xmlns="https://gaphor.org/model" xmlns:Core="https://gaphor.org/modelinglanguage/Core" xmlns:UML="https://gaphor.org/modelinglanguage/UML" version="4" gaphor-version="3.3.2">
+<gaphor xmlns="https://gaphor.org/model" xmlns:Core="https://gaphor.org/modelinglanguage/Core" xmlns:UML="https://gaphor.org/modelinglanguage/UML" version="4" gaphor-version="3.4.0">
 <model>
 <Core:StyleSheet id="58d6989a-66f8-11ec-b4c8-0456e5e540ed">
 <styleSheet>
@@ -14824,7 +14824,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1439.779860823417, -1588.0240174894557)</val>
 </matrix>
 <points>
-<val>[(-498.24456670577, 55.37630799436192), (-498.24456670577, -5.179115139938631), (-1040.279860823417, -5.179115139938631)]</val>
+<val>[(-498.24456670577, 55.37630799436192), (-498.24456670577, -5.179115139938631), (-997.279860823417, -5.1791151399384034)]</val>
 </points>
 <head-connection>
 <ref refid="f990c52f-934d-11f1-905a-e8f408f10391"/>
@@ -15135,7 +15135,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1483.6838565022422, -1494.628892463571)</val>
 </matrix>
 <points>
-<val>[(-213.95123103620085, 148.49436838718407), (-215.0, 261.0)]</val>
+<val>[(-141.81983262710855, 148.49436838718407), (-141.81983262710855, 261.0)]</val>
 </points>
 <head-connection>
 <ref refid="995431bd-9420-11f1-adaa-e8f408f10391"/>
@@ -18118,10 +18118,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="9d99ad8d-9430-11f1-a9ac-e8f408f10391"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 606.0, 198.99999999999991)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 1058.8400390625, -56.48288574218764)</val>
 </matrix>
 <points>
-<val>[(6.0, 9.000000000000085), (326.0, 81.00000000000009)]</val>
+<val>[(-408.84003906249995, 178.4828857421876), (-126.84003906249995, 178.48288574218762), (-126.84003906249995, 336.48288574218765)]</val>
 </points>
 <head-connection>
 <ref refid="ff4b2315-9423-11f1-a45f-e8f408f10391"/>
@@ -18216,10 +18216,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="7191795c-99a9-11f1-8168-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 572.0, 319.1314446231784)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 572.0, 321.8514705882353)</val>
 </matrix>
 <points>
-<val>[(35.5, 1.1485294117647058), (340.0, 13.000000000000114)]</val>
+<val>[(35.5, -1.5714965532922065), (340.0, -1.5714965532922065)]</val>
 </points>
 <head-connection>
 <ref refid="06520126-9424-11f1-9f58-e8f408f10391"/>
