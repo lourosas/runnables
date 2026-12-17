@@ -32,10 +32,25 @@ public abstract class LaunchPlatform extends SystemComponent{
    public void addRocket(Rocket rckt){
       if(rckt != null){
          this.rocket = rckt;
+         try{
+            Iterator<LaunchMechanism> it = null;
+            it = this.mechanisms.iterator();
+            while(it.hasNext()){
+               it.next().addRocket(rckt);
+            }
+         }
+         catch(NullPointerException npe){}
       }
    }
 
    /////////////////////////Protectd Methods//////////////////////////
+   //
+   //
+   //
+   protected void initializeMechanisims(String file)
+   throws IOException{
+   }
+
    //
    //
    //
@@ -54,7 +69,7 @@ public abstract class LaunchPlatform extends SystemComponent{
       */
    }
 
-   //////////////////SystemComponent Methods Overrides////////////////
+   //////////////SystemComponent Methods Public Overrides/////////////
    //
    //
    //
@@ -72,7 +87,7 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    public void initializeComponent(String file)throws IOException{
-      System.out.println("LaunchPlatform Initialize");
+      System.out.println("LaunchPlatform Initialize: "+file);
       try{
          this.initializable.initialize(file);
       }
@@ -81,6 +96,8 @@ public abstract class LaunchPlatform extends SystemComponent{
          this.initializable.initialize(file);
       }
    }
+
+   /////////////SystemComponent Methods Protected Overrides///////////
 
    //////////////////StateMutable Interface Overrides/////////////////
    //
@@ -96,6 +113,7 @@ public abstract class LaunchPlatform extends SystemComponent{
       }
       catch(NullPointerException npe){}
       //Do not need to worry about the Rocket--already set
+      //Rocket is an association not a Composite...
    }
 }
 //////////////////////////////////////////////////////////////////////

@@ -87,10 +87,7 @@ implements Runnable{
       super.initializeComponent(file);
       System.out.println("Launch Platform: "+file);
       this.initializeMechanisms(file);
-      //Nothing NEEDS Measuring in Initialization!
-      //Only once the State Tranisiont to Initialization occurs are
-      //things needed Measuring!!  That is in the MONITOR Use Cases!
-      //ergo--no need for error determination!!!
+      //This should probably all be removed!!
       try{
          LaunchPlatformData lpData = null;
          lpData = (LaunchPlatformData)this.initializationStatus();
