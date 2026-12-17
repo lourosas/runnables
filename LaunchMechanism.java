@@ -55,15 +55,31 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    //
    public void initializeComponent(String file)throws IOException{
-      System.out.println("LaunchMechanism Initialize");
+      System.out.println("LaunchMechanism Initialize: "+file);
       try{
-         this.initializable.initialize(file);
+         synchronized(this.obj){
+            this.initializable.initialize(file);
+         }
       }
       catch(NullPointerException npe){
          LaunchMechanismInitializable lmi = null;
          lmi = new LaunchMechanismInitializable(this.holdNumber);
-         this.setInitializable(lmi);
+         synchronized(this.obj){
+            this.setInitializable(lmi);
+         }
          this.initializable.initialize(file);
+      }
+      //FOLOW TANK FOR TOMORROW
+      try{
+         LaunchMechanismData lmData = null;
+         lmData = (LaunchMechanismData)this.initializationStatus();
+         //Notify Observers
+         this.publisher.publish(lmData);
+      }
+      catch(NullPoinerException npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
       }
    }
 }

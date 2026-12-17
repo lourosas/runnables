@@ -49,6 +49,29 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    protected void initializeMechanisims(String file)
    throws IOException{
+      LaunchPlatformData lpd = null;
+      try{
+         lpd = (LaunchPlatformData)this.initializationStatus();
+         for(int i = 0; i < lpd.holds(); ++i){
+            LaunchMechanism lm = new GenericLaunchMechanism(i+1);
+            lm.initializeComponent(file);
+            lm.addRocket(this.rocket);
+            LaunchMechanismData data = null;
+            data = (LaunchMechanismData)lm.initializationStatus();
+            this.initializable.initializeData("mechanism",data);
+            try{
+               this.mechanisms.add(lm);
+            }
+            catch(NullPointerException npe){
+               this.mechanisms = new LinkedList<LaunchMechanism>();
+               this.machanisms.add(lm);
+            }
+         }
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
    }
 
    //
@@ -94,6 +117,18 @@ public abstract class LaunchPlatform extends SystemComponent{
       catch(NullPointerException npe){
          this.setInitializable(new LaunchPlatformInitializable());
          this.initializable.initialize(file);
+      }
+      this.initializeMechanisms(file);
+      try{
+         LaunchPlatformData lpData = null;
+         lpData = (LaunchPlatformData)this.initializationStatus();
+         //Notify Observers
+         this.publisher.publish(lpData);
+      }
+      catch(NullPointerException npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
       }
    }
 

@@ -51,52 +51,12 @@ implements Runnable{
    //
    //
    //
-   private void initializeMechanisms(String file)throws IOException{
-      LaunchPlatformData lpd = null;
-      lpd = (LaunchPlatformData)this.initializationStatus();
-      for(int i = 0; i < lpd.holds(); ++i){
-         LaunchMechanism lm = new GenericLaunchMechanism(i+1);
-         lm.addRocket(this.rocket);
-         lm.initializeComponent(file);
-         LaunchMechanismData data = null;
-         data = (LaunchMechanismData)lm.initializationStatus();
-         this.initializable.initializeData("mechanism",data);
-         try{
-            this.mechanisms.add(lm);
-         }
-         catch(NullPointerException npe){
-            this.mechanisms = new LinkedList<LaunchMechanism>();
-            this.mechanisms.add(lm);
-         }
-      }
-   }
-
-   //
-   //
-   //
    private void setUpThread(){
       String name = new String("Generic Launch Platform");
       this._rt0   = new Thread(this, name);
    }
 
    //////////////////////Launch Platform Overrides////////////////////
-   //
-   //
-   //
-   public void initializeComponent(String file)throws IOException{
-      super.initializeComponent(file);
-      System.out.println("Launch Platform: "+file);
-      this.initializeMechanisms(file);
-      //This should probably all be removed!!
-      try{
-         LaunchPlatformData lpData = null;
-         lpData = (LaunchPlatformData)this.initializationStatus();
-         //Notify the Observers
-         this.publisher.publish(lpData);
-      }
-      catch(NullPointerException npe){}
-      catch(ClassCastException   cce){}
-   }
 
    /////////////////Runnable Interface Implementation/////////////////
    //
