@@ -37,18 +37,44 @@ public abstract class LaunchMechanism extends SystemComponent{
       }
    }
 
+   /////////////////////////Protected Methods/////////////////////////
+   ///
+   ///
+   ///
+   protected void alertSubscribers(){
+      try{
+         LaunchMechanismData lmd = null;
+         //Once the State is set, the Monitorable Thread is running
+         if(this.getStateSubstate() != null){
+            lmd = (LaunchMechanismData)this.monitorable.monitor();
+         }
+         else{
+            lmd = (LaunchMechanismData)this.initializationStatus();
+         }
+         //Notify the Subscribers
+         this.publisher.publish(lmd);
+      }
+      catch(NullPointerException npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1();
+      }
+   }
+
    //////////////////SystemComponent Methods Overrides////////////////
    //
    //
    //
    public void addSubcriber(Subscriber subscriber){
-     try{
-        this.publisher.addSubscriber(subscriber);
-     }
-     catch(NullPointerException npe){
-        this.setPublisher(new LaunchMechanismPublisher());
-        this.publisher.addSubscriber(subscriber);
-     }
+      synchronized(this.obj){
+         try{
+            this.publisher.addSubscriber(subscriber);
+         }
+         catch(NullPointerException npe){
+            this.setPublisher(new LaunchMechanismPublisher());
+            this.publisher.addSubscriber(subscriber);
+         }
+      }
    }
 
    //
@@ -67,20 +93,17 @@ public abstract class LaunchMechanism extends SystemComponent{
          synchronized(this.obj){
             this.setInitializable(lmi);
          }
-         this.initializable.initialize(file);
       }
-      //FOLOW TANK FOR TOMORROW
-      try{
-         LaunchMechanismData lmData = null;
-         lmData = (LaunchMechanismData)this.initializationStatus();
-         //Notify Observers
-         this.publisher.publish(lmData);
-      }
-      catch(NullPoinerException npe){}
-      catch(ClassCastException cce){
-         cce.printStackTrace();
-         System.exit(1);
-      }
+      this.setMonitorable();
+      this.alertSubscribers();
+   }
+
+   ///////////SystemComponent Methods Protected Overrides/////////////
+   ///
+   ///
+   ///
+   protected void setMonitorable(){
+      this.setMonitorable(new LaunchMechanismMonitorable());
    }
 }
 //////////////////////////////////////////////////////////////////////

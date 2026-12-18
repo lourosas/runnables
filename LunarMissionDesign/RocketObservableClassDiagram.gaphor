@@ -340,6 +340,8 @@ controlflow {
 <ref refid="a4138d51-fa1a-11f1-b7a9-49b885068c7a"/>
 <ref refid="246f51eb-fa1b-11f1-a7ee-49b885068c7a"/>
 <ref refid="4f5948cf-fa1b-11f1-8eb7-49b885068c7a"/>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
 </reflist>
 </ownedType>
 <owningPackage>
@@ -469,11 +471,13 @@ controlflow {
 <ref refid="2652fe3e-dac2-11f1-89f1-0b141d093742"/>
 <ref refid="1301dbcc-dac6-11f1-a280-0b141d093742"/>
 <ref refid="60c0e728-dac6-11f1-8949-0b141d093742"/>
-<ref refid="4a503d1f-929d-11f1-a419-e8f408f10391"/>
 <ref refid="6b68b03a-fa1a-11f1-9173-49b885068c7a"/>
 <ref refid="a4138d51-fa1a-11f1-b7a9-49b885068c7a"/>
 <ref refid="246f51eb-fa1b-11f1-a7ee-49b885068c7a"/>
 <ref refid="4f5948cf-fa1b-11f1-8eb7-49b885068c7a"/>
+<ref refid="4a503d1f-929d-11f1-a419-e8f408f10391"/>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
 </reflist>
 </packagedElement>
 </UML:Package>
@@ -1028,6 +1032,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="ed0224c1-dac1-11f1-9dfa-0b141d093742"/>
 <ref refid="0b5c32ba-dac6-11f1-8782-0b141d093742"/>
 <ref refid="55db8847-dac6-11f1-8f2b-0b141d093742"/>
+<ref refid="fcf014d2-fad6-11f1-8e55-c303355b4581"/>
 <ref refid="a30baf4e-5204-11f1-afc8-e8f408f10391"/>
 <ref refid="12d1d643-56e1-11f1-be57-6d2398b7e0e7"/>
 <ref refid="8faab587-56e1-11f1-9334-6d2398b7e0e7"/>
@@ -1081,6 +1086,8 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="943a495c-dac6-11f1-8abc-0b141d093742"/>
 <ref refid="b475ec93-dac6-11f1-ba36-0b141d093742"/>
 <ref refid="e08c82f0-dac6-11f1-bc59-0b141d093742"/>
+<ref refid="06b810cd-fad7-11f1-8d35-c303355b4581"/>
+<ref refid="25b746be-fad7-11f1-81b5-c303355b4581"/>
 </reflist>
 </ownedPresentation>
 </UML:ClassDiagram>
@@ -1242,6 +1249,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="f78e61bf-dac1-11f1-8690-0b141d093742"/>
 <ref refid="13023fbc-dac6-11f1-b00c-0b141d093742"/>
 <ref refid="60c142d5-dac6-11f1-8e6b-0b141d093742"/>
+<ref refid="07eec285-fad7-11f1-92ec-c303355b4581"/>
 </reflist>
 </ownedAttribute>
 <ownedOperation>
@@ -14204,7 +14212,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:ContainmentItem>
 <UML:InterfaceItem id="e90ace60-9347-11f1-a0cf-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 169.5, -1832.2087801013158)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -170.6943310546874, -1821.2995240763871)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14227,7 +14235,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:InterfaceItem>
 <UML:ClassItem id="ed446eb4-9347-11f1-a11d-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 115.50000000000011, -1593.2031326293943)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -224.6943310546873, -1590.255632629394)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14259,10 +14267,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="f3e572e4-9347-11f1-afa3-e8f408f10391"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 223.5, -655.2087801013206)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -116.69433105468744, -646.8026490763918)</val>
 </matrix>
 <points>
-<val>[(16.0, -1022.9999999999952), (16.045977011494244, -937.9943525280737)]</val>
+<val>[(16.0, -1020.4968749999953), (16.045977011494244, -943.4529835530025)]</val>
 </points>
 <head-connection>
 <ref refid="e90ace60-9347-11f1-a0cf-e8f408f10391"/>
@@ -14298,7 +14306,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:InterfaceRealization>
 <UML:InterfaceItem id="e694eab2-934c-11f1-9c8f-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, -49.755433294229874, -1158.628892463571)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -389.9497643489173, -1151.3613924635708)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14321,7 +14329,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:InterfaceItem>
 <UML:InterfaceItem id="fe25e18e-934c-11f1-9f64-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, -378.93081312410845, -1145.1345240763867)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -719.1251441787958, -1137.8670240763865)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14365,10 +14373,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="1e0424ff-934d-11f1-89f3-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 5.353067047075456, -1423.152739127664)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -334.841264007612, -1415.525998961841)</val>
 </matrix>
 <points>
-<val>[(110.14693295292466, 81.94960649826976), (-135.65757832527095, 81.94960649826976), (-135.65757832527095, 278.01821505127737)]</val>
+<val>[(110.14693295292469, 81.94960649826976), (-135.65757832527095, 81.94960649826976), (-135.65757832527095, 277.6589748854544)]</val>
 </points>
 <head-connection>
 <ref refid="ed446eb4-9347-11f1-a11d-e8f408f10391"/>
@@ -14458,10 +14466,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="22db7824-934d-11f1-a369-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 238.35306704707546, -1346.4843762533624)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -101.84126400761198, -1339.2168762533622)</val>
 </matrix>
 <points>
-<val>[(-83.65757832527095, 95.28124362396807), (-83.65757832527095, 187.85548378979138)]</val>
+<val>[(-83.65757832527095, 90.9612436239679), (-83.65757832527095, 187.85548378979138)]</val>
 </points>
 <head-connection>
 <ref refid="ed446eb4-9347-11f1-a11d-e8f408f10391"/>
@@ -14612,7 +14620,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:Class>
 <UML:ClassItem id="c875a814-934d-11f1-925e-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 524.5, -1532.6477094950937)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 184.3056689453126, -1530.5357013441487)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14644,10 +14652,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="dffe3501-934d-11f1-8189-e8f408f10391"/>
 </subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 970.5, -1532.8787101228984)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 630.3056689453126, -1527.5037036118697)</val>
 </matrix>
 <points>
-<val>[(-446.0, 48.60309365106036), (-527.9999999999999, 48.125448329017445)]</val>
+<val>[(-446.0, 45.340095290976706), (-527.9999999999999, 45.69794181798875)]</val>
 </points>
 <head-connection>
 <ref refid="c875a814-934d-11f1-925e-e8f408f10391"/>
@@ -14671,7 +14679,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:Generalization>
 <UML:ClassItem id="f990c52f-934d-11f1-905a-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 901.535294117647, -1532.6477094950937)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 517.8934191176476, -1525.1636083208932)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -14712,7 +14720,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>(1.0, 0.0, 0.0, 1.0, 760.535294117647, -1544.1017631202285)</val>
 </matrix>
 <points>
-<val>[(-26.035294117647027, 55.06834352964529), (141.0, 51.45405362513475)]</val>
+<val>[(-366.2296251723344, 57.18035168059032), (-242.64187499999957, 58.93815479933528)]</val>
 </points>
 <head-connection>
 <ref refid="c875a814-934d-11f1-925e-e8f408f10391"/>
@@ -14832,7 +14840,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>(1.0, 0.0, 0.0, 1.0, 1439.779860823417, -1588.0240174894557)</val>
 </matrix>
 <points>
-<val>[(-498.24456670577, 55.37630799436192), (-498.24456670577, -5.179115139938631), (-997.279860823417, -5.1791151399384034)]</val>
+<val>[(-881.8864417057696, 62.860409168562455), (-881.8864417057696, -2.2316151399384125), (-1337.4741918781044, -2.2316151399384125)]</val>
 </points>
 <head-connection>
 <ref refid="f990c52f-934d-11f1-905a-e8f408f10391"/>
@@ -15502,7 +15510,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:LiteralUnlimitedNatural>
 <UML:ClassItem id="9622ce2e-9421-11f1-84b5-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 604.5492676431425, -1277.6182518880005)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 264.354936588455, -1271.628892463571)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -15540,10 +15548,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="a0ad4acc-9421-11f1-91e3-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 635.5492676431425, -1476.628892463571)</val>
+<val>(1.0, 0.0, 0.0, 1.0, 295.354936588455, -1476.628892463571)</val>
 </matrix>
 <points>
-<val>[(9.0, 47.98118296847724), (47.0, 199.0106405755705)]</val>
+<val>[(9.0, 50.09319111942227), (47.0, 205.0)]</val>
 </points>
 <head-connection>
 <ref refid="c875a814-934d-11f1-925e-e8f408f10391"/>
@@ -17691,7 +17699,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>(1.0, 0.0, 0.0, 1.0, 796.875796178344, -1261.4974478403924)</val>
 </matrix>
 <points>
-<val>[(-8.326528535201533, -16.12080404760809), (154.65949793930304, -185.15026165470135)]</val>
+<val>[(-348.52085958988897, -10.131444623178595), (-228.98237706069654, -177.66616048050082)]</val>
 </points>
 <head-connection>
 <ref refid="9622ce2e-9421-11f1-84b5-e8f408f10391"/>
@@ -20150,7 +20158,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <val>False</val>
 </orthogonal>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 169.25159235668787, -1416.4974478403924)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -170.94273869799954, -1400.0198025183495)</val>
 </matrix>
 <points>
 <val>[(-782.8448399451122, -20.193039378325466), (-767.274293171589, -46.62790697674427), (-773.274293171589, -28.002552159607603)]</val>
@@ -22876,7 +22884,7 @@ existing classes or even new classes with specific responsibilities.</val>
 </UML:Property>
 <UML:InterfaceItem id="f2a3f76c-a929-11f1-81a8-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 293.54926764314246, -1122.628892463571)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -46.645063411544974, -1111.6288924635708)</val>
 </matrix>
 <top-left>
 <val>(0.0, 0.0)</val>
@@ -22920,10 +22928,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="12240c3e-a92a-11f1-af0b-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 269.6630434782609, -1413.3924992918046)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -68.17878972629012, -1406.1249992918047)</val>
 </matrix>
 <points>
-<val>[(115.03244524354363, 162.1893666624103), (185.99820867160292, 290.7636068282336)]</val>
+<val>[(112.67994739340722, 157.86936666241036), (183.64571082146648, 294.4961068282339)]</val>
 </points>
 <head-connection>
 <ref refid="ed446eb4-9347-11f1-a11d-e8f408f10391"/>
@@ -27631,6 +27639,7 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="b3c43f71-aec8-11f1-9cc5-e8f408f10391"/>
 <ref refid="5c705db3-aece-11f1-ad0b-e8f408f10391"/>
 <ref refid="26535d45-dac2-11f1-a7d2-0b141d093742"/>
+<ref refid="276811e1-fad7-11f1-8b2f-c303355b4581"/>
 </reflist>
 </ownedAttribute>
 <ownedOperation>
@@ -27652,12 +27661,13 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="f3406635-aec7-11f1-9f6e-e8f408f10391"/>
 <ref refid="0ee67a7a-aece-11f1-a04f-e8f408f10391"/>
 <ref refid="ed0224c1-dac1-11f1-9dfa-0b141d093742"/>
+<ref refid="fcf014d2-fad6-11f1-8e55-c303355b4581"/>
 </reflist>
 </presentation>
 </UML:Interface>
 <UML:InterfaceItem id="f3406635-aec7-11f1-9f6e-e8f408f10391">
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, -207.93081312410845, -1523.6477094950937)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -545.6173316787957, -1518.535701344149)</val>
 </matrix>
 <top-left>
 <val>(-202.0, 0.0)</val>
@@ -27709,10 +27719,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="b3c43f71-aec8-11f1-9cc5-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, -274.3045112781955, -1447.366003217214)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -614.4988423328829, -1434.4090545728752)</val>
 </matrix>
 <points>
-<val>[(0.15263146868176136, 77.71829372212028), (0.0, 302.23147914082733)]</val>
+<val>[(2.660443968681875, 69.87335322872627), (0.0, 296.5420304964887)]</val>
 </points>
 <head-connection>
 <ref refid="f3406635-aec7-11f1-9f6e-e8f408f10391"/>
@@ -27821,10 +27831,10 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="30240bae-aec9-11f1-a934-e8f408f10391"/>
 </tail_subject>
 <matrix>
-<val>(1.0, 0.0, 0.0, 1.0, 113.69548872180451, -1396.366003217214)</val>
+<val>(1.0, 0.0, 0.0, 1.0, -226.4988423328829, -1381.4044532096573)</val>
 </matrix>
 <points>
-<val>[(1.804511278195605, -111.9444436989645), (-191.62630184591296, -111.9444436989645)]</val>
+<val>[(1.804511278195605, -123.95849370652127), (-189.11848934591282, -121.79398555557646)]</val>
 </points>
 <head-connection>
 <ref refid="ed446eb4-9347-11f1-a11d-e8f408f10391"/>
@@ -32525,5 +32535,255 @@ existing classes or even new classes with specific responsibilities.</val>
 <ref refid="fa8c307a-9424-11f1-922b-e8f408f10391"/>
 </type>
 </UML:Property>
+<UML:InterfaceItem id="fcf014d2-fad6-11f1-8e55-c303355b4581">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 692.7358643250689, -1667.198438765234)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>332.0</val>
+</width>
+<height>
+<val>164.0</val>
+</height>
+<diagram>
+<ref refid="c2fbba4a-5203-11f1-bec7-e8f408f10391"/>
+</diagram>
+<subject>
+<ref refid="f33fffd4-aec7-11f1-befc-e8f408f10391"/>
+</subject>
+<folded>
+<val>0</val>
+</folded>
+</UML:InterfaceItem>
+<UML:AssociationItem id="06b810cd-fad7-11f1-8d35-c303355b4581">
+<diagram>
+<ref refid="c2fbba4a-5203-11f1-bec7-e8f408f10391"/>
+</diagram>
+<head_subject>
+<ref refid="07eeadf8-fad7-11f1-93b4-c303355b4581"/>
+</head_subject>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+</subject>
+<tail_subject>
+<ref refid="07eec285-fad7-11f1-92ec-c303355b4581"/>
+</tail_subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1259.178051825069, -1627.7253215524456)</val>
+</matrix>
+<points>
+<val>[(-2.3954431294166625, 0.0), (-234.44218750000005, 0.0)]</val>
+</points>
+<head-connection>
+<ref refid="995431bd-9420-11f1-adaa-e8f408f10391"/>
+</head-connection>
+<tail-connection>
+<ref refid="fcf014d2-fad6-11f1-8e55-c303355b4581"/>
+</tail-connection>
+</UML:AssociationItem>
+<UML:Association id="07edf219-fad7-11f1-8b9f-c303355b4581">
+<memberEnd>
+<reflist>
+<ref refid="07eeadf8-fad7-11f1-93b4-c303355b4581"/>
+<ref refid="07eec285-fad7-11f1-92ec-c303355b4581"/>
+</reflist>
+</memberEnd>
+<name>
+<val></val>
+</name>
+<ownedEnd>
+<reflist>
+<ref refid="07eeadf8-fad7-11f1-93b4-c303355b4581"/>
+</reflist>
+</ownedEnd>
+<owningPackage>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="06b810cd-fad7-11f1-8d35-c303355b4581"/>
+</reflist>
+</presentation>
+</UML:Association>
+<UML:Property id="07eeadf8-fad7-11f1-93b4-c303355b4581">
+<association>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+</association>
+<owningAssociation>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+</owningAssociation>
+<type>
+<ref refid="f74fa12e-5203-11f1-96fb-e8f408f10391"/>
+</type>
+<upperValue>
+<ref refid="1379249b-fad7-11f1-b777-c303355b4581"/>
+</upperValue>
+</UML:Property>
+<UML:Property id="07eec285-fad7-11f1-92ec-c303355b4581">
+<association>
+<ref refid="07edf219-fad7-11f1-8b9f-c303355b4581"/>
+</association>
+<name>
+<val>datafeeder</val>
+</name>
+<structuredClassifier>
+<ref refid="f74fa12e-5203-11f1-96fb-e8f408f10391"/>
+</structuredClassifier>
+<type>
+<ref refid="f33fffd4-aec7-11f1-befc-e8f408f10391"/>
+</type>
+<upperValue>
+<ref refid="1c1c6c53-fad7-11f1-b0b7-c303355b4581"/>
+</upperValue>
+<visibility>
+<val>protected</val>
+</visibility>
+</UML:Property>
+<UML:LiteralUnlimitedNatural id="1379249b-fad7-11f1-b777-c303355b4581">
+<name>
+<val>1</val>
+</name>
+<owningUpper>
+<ref refid="07eeadf8-fad7-11f1-93b4-c303355b4581"/>
+</owningUpper>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:LiteralUnlimitedNatural id="1c1c6c53-fad7-11f1-b0b7-c303355b4581">
+<name>
+<val>1</val>
+</name>
+<owningUpper>
+<ref refid="07eec285-fad7-11f1-92ec-c303355b4581"/>
+</owningUpper>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:AssociationItem id="25b746be-fad7-11f1-81b5-c303355b4581">
+<diagram>
+<ref refid="c2fbba4a-5203-11f1-bec7-e8f408f10391"/>
+</diagram>
+<head_subject>
+<ref refid="2767fdcd-fad7-11f1-a5d2-c303355b4581"/>
+</head_subject>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
+</subject>
+<tail_subject>
+<ref refid="276811e1-fad7-11f1-8b2f-c303355b4581"/>
+</tail_subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 962.529614325069, -1504.6643840524457)</val>
+</matrix>
+<points>
+<val>[(0.0, 1.4659452872117527), (0.0, 147.03549158887472)]</val>
+</points>
+<head-connection>
+<ref refid="fcf014d2-fad6-11f1-8e55-c303355b4581"/>
+</head-connection>
+<tail-connection>
+<ref refid="bb01b2dd-9420-11f1-825d-e8f408f10391"/>
+</tail-connection>
+</UML:AssociationItem>
+<UML:Association id="27673b61-fad7-11f1-aa13-c303355b4581">
+<memberEnd>
+<reflist>
+<ref refid="2767fdcd-fad7-11f1-a5d2-c303355b4581"/>
+<ref refid="276811e1-fad7-11f1-8b2f-c303355b4581"/>
+</reflist>
+</memberEnd>
+<ownedEnd>
+<reflist>
+<ref refid="2767fdcd-fad7-11f1-a5d2-c303355b4581"/>
+</reflist>
+</ownedEnd>
+<owningPackage>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="25b746be-fad7-11f1-81b5-c303355b4581"/>
+</reflist>
+</presentation>
+</UML:Association>
+<UML:Property id="2767fdcd-fad7-11f1-a5d2-c303355b4581">
+<association>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
+</association>
+<owningAssociation>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
+</owningAssociation>
+<type>
+<ref refid="f33fffd4-aec7-11f1-befc-e8f408f10391"/>
+</type>
+<upperValue>
+<ref refid="2d767d98-fad7-11f1-b9de-c303355b4581"/>
+</upperValue>
+</UML:Property>
+<UML:Property id="276811e1-fad7-11f1-8b2f-c303355b4581">
+<association>
+<ref refid="27673b61-fad7-11f1-aa13-c303355b4581"/>
+</association>
+<interface_>
+<ref refid="f33fffd4-aec7-11f1-befc-e8f408f10391"/>
+</interface_>
+<name>
+<val>datafeeder</val>
+</name>
+<type>
+<ref refid="f5e6898c-56df-11f1-8815-6d2398b7e0e7"/>
+</type>
+<upperValue>
+<ref refid="37d9b973-fad7-11f1-9c07-c303355b4581"/>
+</upperValue>
+<visibility>
+<val>protected</val>
+</visibility>
+</UML:Property>
+<UML:LiteralUnlimitedNatural id="2d767d98-fad7-11f1-b9de-c303355b4581">
+<name>
+<val>1</val>
+</name>
+<owningUpper>
+<ref refid="2767fdcd-fad7-11f1-a5d2-c303355b4581"/>
+</owningUpper>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralUnlimitedNatural>
+<UML:LiteralUnlimitedNatural id="37d9b973-fad7-11f1-9c07-c303355b4581">
+<name>
+<val>1</val>
+</name>
+<owningUpper>
+<ref refid="276811e1-fad7-11f1-8b2f-c303355b4581"/>
+</owningUpper>
+<value>
+<val>1</val>
+</value>
+</UML:LiteralUnlimitedNatural>
 </model>
 </gaphor>

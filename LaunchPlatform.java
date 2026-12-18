@@ -43,7 +43,30 @@ public abstract class LaunchPlatform extends SystemComponent{
       }
    }
 
-   /////////////////////////Protectd Methods//////////////////////////
+   /////////////////////////Protected Methods/////////////////////////
+   ///
+   ///
+   ///
+   protected void alertSubscribers(){
+      try{
+         LaunchPlatformData lpd = null;
+         //Once the State is set, the Monitorable Thread is running
+         if(this.getStateSubstate() != null){
+            lpd = (LaunchPlatformData)this.monitorable.monitor();
+         }
+         else{
+            lpd = (LaunchPlatformData)this.initializationStatus();
+         }
+         //Notify the Subscribers
+         this.publisher.publish(lpd);
+      }
+      catch(NullPointerExceptiion npe){}
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+   }
+
    //
    //
    //
@@ -97,12 +120,14 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    public void addSubscriber(Subscriber subscriber){
-      try{
-         this.publisher.addSubscriber(subscriber);
-      }
-      catch(NullPointerException npe){
-         this.setPublisher(new LaunchPlatformPublisher());
-         this.publisher.addSubscriber(subscriber);
+      synchronized(this.obj){
+         try{
+            this.publisher.addSubscriber(subscriber);
+         }
+         catch(NullPointerException npe){
+            this.setPublisher(new LaunchPlatformPublisher());
+            this.publisher.addSubscriber(subscriber);
+         }
       }
    }
 
@@ -112,27 +137,28 @@ public abstract class LaunchPlatform extends SystemComponent{
    public void initializeComponent(String file)throws IOException{
       System.out.println("LaunchPlatform Initialize: "+file);
       try{
-         this.initializable.initialize(file);
+         synchronized(this.obj){
+            this.initializable.initialize(file);
+         }
       }
       catch(NullPointerException npe){
          this.setInitializable(new LaunchPlatformInitializable());
-         this.initializable.initialize(file);
+         synchronized(this.obj){
+            this.initializable.initialize(file);
+         }
       }
       this.initializeMechanisms(file);
-      try{
-         LaunchPlatformData lpData = null;
-         lpData = (LaunchPlatformData)this.initializationStatus();
-         //Notify Observers
-         this.publisher.publish(lpData);
-      }
-      catch(NullPointerException npe){}
-      catch(ClassCastException cce){
-         cce.printStackTrace();
-         System.exit(1);
-      }
+      this.setMonitorable();
+      this.alertSubscribers();
    }
 
    /////////////SystemComponent Methods Protected Overrides///////////
+   ///
+   ///
+   ///
+   protected void setMonitorable(){
+      this.setMonitorable(new LaunchPlatformMonitorable());
+   }
 
    //////////////////StateMutable Interface Overrides/////////////////
    //
