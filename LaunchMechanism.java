@@ -46,7 +46,9 @@ public abstract class LaunchMechanism extends SystemComponent{
          LaunchMechanismData lmd = null;
          //Once the State is set, the Monitorable Thread is running
          if(this.getStateSubstate() != null){
-            lmd = (LaunchMechanismData)this.monitorable.monitor();
+            synchronized(this.obj){
+               lmd = (LaunchMechanismData)this.monitorable.monitor();
+            }
          }
          else{
             lmd = (LaunchMechanismData)this.initializationStatus();
@@ -59,6 +61,13 @@ public abstract class LaunchMechanism extends SystemComponent{
          cce.printStackTrace();
          System.exit(1();
       }
+   }
+
+   //
+   //
+   //
+   protected void checkErrors{
+      //To be filled in
    }
 
    //////////////////SystemComponent Methods Overrides////////////////
@@ -90,12 +99,44 @@ public abstract class LaunchMechanism extends SystemComponent{
       catch(NullPointerException npe){
          LaunchMechanismInitializable lmi = null;
          lmi = new LaunchMechanismInitializable(this.holdNumber);
-         synchronized(this.obj){
-            this.setInitializable(lmi);
+         this.setInitializable(lmi);
+         synchrinized(this.obj){
+            this.initializable.initialize(file);
          }
       }
       this.setMonitorable();
       this.alertSubscribers();
+   }
+
+   //
+   //
+   //
+   public setInitializable(Initializable init){
+      super.setInitializable(init);
+      if(this.isSimulation){
+         if(this.dataFeeder == null){
+            this.dataFeeder = new LaunchPlatformDataFeeder();
+         }
+         this.dataFeeder.addInitializable(this.initializable);
+      }
+   }
+
+   //
+   //
+   //
+   public void setSimulation(boolean isSim){
+      super.setSimulation(isSim);
+      if(this.isSimulation && this.initializable == null){
+         //Grab or create the Data Feeder
+         //Add initializable to the Data Feedeer
+         //Set the State Substate to the Data Feeder
+         if(this.dataFeeder == null){
+            int hn = this.holdNumber;
+            this.dataFeeder = new LaunchMechanismDataFeeder(hn);
+         }
+         this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
    }
 
    ///////////SystemComponent Methods Protected Overrides/////////////

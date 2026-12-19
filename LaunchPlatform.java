@@ -52,7 +52,9 @@ public abstract class LaunchPlatform extends SystemComponent{
          LaunchPlatformData lpd = null;
          //Once the State is set, the Monitorable Thread is running
          if(this.getStateSubstate() != null){
-            lpd = (LaunchPlatformData)this.monitorable.monitor();
+            synchronized(this.obj){
+               lpd = (LaunchPlatformData)this.monitorable.monitor();
+            }
          }
          else{
             lpd = (LaunchPlatformData)this.initializationStatus();
@@ -66,6 +68,11 @@ public abstract class LaunchPlatform extends SystemComponent{
          System.exit(1);
       }
    }
+
+   //Nothing currently to check
+   //Clearing House for the Launch Mechanisms (Essentially)
+   //
+   protected void checkErrors(){}
 
    //
    //
@@ -81,13 +88,19 @@ public abstract class LaunchPlatform extends SystemComponent{
             lm.addRocket(this.rocket);
             LaunchMechanismData data = null;
             data = (LaunchMechanismData)lm.initializationStatus();
-            this.initializable.initializeData("mechanism",data);
+            synchronized(this.obj){
+               this.initializable.initializeData("mechanism",data);
+            }
             try{
-               this.mechanisms.add(lm);
+               synchronized(this.obj){
+                  this.mechanisms.add(lm);
+               }
             }
             catch(NullPointerException npe){
-               this.mechanisms = new LinkedList<LaunchMechanism>();
-               this.machanisms.add(lm);
+               synchronized(this.obj){
+                  this.mechanisms = new LinkedList<LaunchMechanism>();
+                  this.machanisms.add(lm);
+               }
             }
          }
       }
@@ -150,6 +163,41 @@ public abstract class LaunchPlatform extends SystemComponent{
       this.initializeMechanisms(file);
       this.setMonitorable();
       this.alertSubscribers();
+   }
+
+   //
+   //
+   //
+   public void setInitializable(Initializable init){
+      super.setInitializable(init);
+      if(this.isSimulation){
+         if(this.dataFeeder == null){
+            this.dataFeeder = new LaunchPlatformDataFeeder();
+         }
+         this.dataFeeder.addInitializable(this.initializable);
+      }
+   }
+
+   //
+   //
+   //
+   public void setSimulation(boolean isSim){
+      super.setSimulation(isSim);
+      //Stack Trace Prints are Temporary!!
+      try{
+         Iterator<LaunchMechanism> it = this.mechanisms.iterator();
+         while(it.hasNext()){
+            it.next().setSimulation(isSim);
+         }
+      }
+      catch(NullPointerException npe){ npe.printStackTrace(); }
+      if(this.isSimulation && this.initializable != null){
+         if(this.dataFeeder == null){
+            this.dataFeeder = new LaunchPlatformDataFeeder();
+         }
+         this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
    }
 
    /////////////SystemComponent Methods Protected Overrides///////////
