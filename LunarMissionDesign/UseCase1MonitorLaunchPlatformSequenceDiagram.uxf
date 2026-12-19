@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<diagram program="umlet" version="${project.version}">
+<diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>0</x>
-      <y>0</y>
+      <x>10</x>
+      <y>20</y>
       <w>160</w>
       <h>50</h>
     </coordinates>
@@ -17,19 +17,19 @@ bg=orange</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>70</x>
-      <y>40</y>
-      <w>40</w>
-      <h>970</h>
+      <x>80</x>
+      <y>60</y>
+      <w>30</w>
+      <h>1260</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;20.0;950.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1240.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>270</x>
-      <y>0</y>
+      <x>280</x>
+      <y>20</y>
       <w>180</w>
       <h>50</h>
     </coordinates>
@@ -41,19 +41,19 @@ bg=red</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>40</y>
+      <x>360</x>
+      <y>60</y>
       <w>30</w>
-      <h>980</h>
+      <h>1250</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;960.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1230.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>640</x>
-      <y>0</y>
+      <x>630</x>
+      <y>20</y>
       <w>210</w>
       <h>50</h>
     </coordinates>
@@ -64,19 +64,19 @@ _:LaunchPlatformMonitorable_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>740</x>
-      <y>40</y>
+      <x>730</x>
+      <y>60</y>
       <w>30</w>
-      <h>920</h>
+      <h>1160</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;900.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1140.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1080</x>
-      <y>0</y>
+      <x>1090</x>
+      <y>20</y>
       <w>160</w>
       <h>50</h>
     </coordinates>
@@ -88,42 +88,19 @@ bg=yellow</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1150</x>
-      <y>40</y>
+      <x>1160</x>
+      <y>60</y>
       <w>30</w>
-      <h>840</h>
+      <h>1320</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;820.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1300.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1440</x>
-      <y>0</y>
-      <w>230</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;Initializable&gt;&gt;
-_:LaunchMechanismInitializable_</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1540</x>
-      <y>40</y>
-      <w>30</w>
-      <h>860</h>
-    </coordinates>
-    <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;840.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>1690</x>
-      <y>0</y>
+      <x>1770</x>
+      <y>20</y>
       <w>160</w>
       <h>50</h>
     </coordinates>
@@ -134,19 +111,19 @@ _:Publisher_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1760</x>
-      <y>40</y>
-      <w>30</w>
-      <h>1210</h>
+      <x>1830</x>
+      <y>60</y>
+      <w>40</w>
+      <h>1250</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;1190.0</additional_attributes>
+    <additional_attributes>20.0;10.0;10.0;1230.0</additional_attributes>
   </element>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1890</x>
-      <y>0</y>
+      <x>1970</x>
+      <y>20</y>
       <w>130</w>
       <h>50</h>
     </coordinates>
@@ -158,9 +135,9 @@ bg=gray</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>50</y>
-      <w>160</w>
+      <x>360</x>
+      <y>70</y>
+      <w>170</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -170,21 +147,21 @@ setUpThread()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1960</x>
-      <y>40</y>
+      <x>2040</x>
+      <y>60</y>
       <w>30</w>
-      <h>1230</h>
+      <h>1260</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;1210.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1240.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>310</x>
-      <y>170</y>
-      <w>550</w>
-      <h>340</h>
+      <x>320</x>
+      <y>190</y>
+      <w>1420</w>
+      <h>380</h>
     </coordinates>
     <panel_attributes>run() loop--&gt;while(true)
 bg=gray</panel_attributes>
@@ -193,8 +170,8 @@ bg=gray</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>800</x>
-      <y>70</y>
+      <x>810</x>
+      <y>90</y>
       <w>100</w>
       <h>30</h>
     </coordinates>
@@ -205,19 +182,19 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>90</y>
+      <x>850</x>
+      <y>110</y>
       <w>30</w>
-      <h>920</h>
+      <h>1200</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;900.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1180.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>70</y>
+      <x>360</x>
+      <y>90</y>
       <w>470</w>
       <h>50</h>
     </coordinates>
@@ -229,8 +206,8 @@ new Thread()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>100</y>
+      <x>360</x>
+      <y>120</y>
       <w>520</w>
       <h>40</h>
     </coordinates>
@@ -241,8 +218,8 @@ start()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>490</y>
+      <x>360</x>
+      <y>540</y>
       <w>520</w>
       <h>40</h>
     </coordinates>
@@ -253,8 +230,8 @@ sleep(millisecs:long)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>520</y>
+      <x>360</x>
+      <y>570</y>
       <w>520</w>
       <h>40</h>
     </coordinates>
@@ -265,22 +242,22 @@ Interrupted Exception</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>260</y>
-      <w>180</w>
-      <h>60</h>
+      <x>360</x>
+      <y>220</y>
+      <w>200</w>
+      <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-measureHolds()</panel_attributes>
-    <additional_attributes>10.0;40.0;60.0;40.0;60.0;10.0;10.0;10.0</additional_attributes>
+monitorPlatform()</panel_attributes>
+    <additional_attributes>10.0;30.0;60.0;30.0;60.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>340</x>
-      <y>330</y>
+      <x>350</x>
+      <y>370</y>
       <w>830</w>
-      <h>100</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>loop (number of holds)</panel_attributes>
     <additional_attributes/>
@@ -288,8 +265,8 @@ measureHolds()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>360</y>
+      <x>360</x>
+      <y>400</y>
       <w>830</w>
       <h>40</h>
     </coordinates>
@@ -300,44 +277,21 @@ data=monitor():LaunchMechanismData</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>350</x>
-      <y>390</y>
-      <w>420</w>
+      <x>360</x>
+      <y>430</y>
+      <w>400</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 addData(:String,data:LaunchMechnanismData)</panel_attributes>
-    <additional_attributes>400.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLGeneric</id>
-    <coordinates>
-      <x>860</x>
-      <y>0</y>
-      <w>210</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;Initializable&gt;&gt;
-_:LaunchPlatformInitializable_</panel_attributes>
-    <additional_attributes/>
+    <additional_attributes>380.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>950</x>
-      <y>40</y>
-      <w>30</w>
-      <h>880</h>
-    </coordinates>
-    <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;860.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1150</x>
-      <y>50</y>
-      <w>150</w>
+      <x>1160</x>
+      <y>70</y>
+      <w>160</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
@@ -347,8 +301,8 @@ startThread()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>110</y>
+      <x>850</x>
+      <y>130</y>
       <w>340</w>
       <h>50</h>
     </coordinates>
@@ -360,8 +314,8 @@ new Thread()</panel_attributes>
   <element>
     <id>UMLGeneric</id>
     <coordinates>
-      <x>1300</x>
-      <y>60</y>
+      <x>1310</x>
+      <y>20</y>
       <w>240</w>
       <h>50</h>
     </coordinates>
@@ -372,19 +326,19 @@ _:LaunchMechnanismMonitorable_</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1410</x>
-      <y>100</y>
+      <x>1420</x>
+      <y>60</y>
       <w>30</w>
-      <h>780</h>
+      <h>1220</h>
     </coordinates>
     <panel_attributes>lt=.</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;760.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;1200.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>140</y>
+      <x>850</x>
+      <y>160</y>
       <w>340</w>
       <h>40</h>
     </coordinates>
@@ -395,20 +349,173 @@ start()</panel_attributes>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>830</x>
-      <y>440</y>
-      <w>660</w>
-      <h>390</h>
+      <x>1810</x>
+      <y>540</y>
+      <w>260</w>
+      <h>50</h>
     </coordinates>
-    <panel_attributes>run() loop-&gt;while(true)
-bg=#A0A0A0</panel_attributes>
+    <panel_attributes>loop Subscribers</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>790</y>
+      <x>1840</x>
+      <y>560</y>
+      <w>230</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+update(:LaunchPlatformData)</panel_attributes>
+    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>1800</x>
+      <y>950</y>
+      <w>290</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>loop Subscribers</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1840</x>
+      <y>980</y>
+      <w>230</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+update(:RuntimeException)</panel_attributes>
+    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>1560</x>
+      <y>20</y>
+      <w>200</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;DataFeeder&gt;&gt;
+_:LaunchPlatformDataFeeder_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1650</x>
+      <y>60</y>
+      <w>30</w>
+      <h>1210</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;1190.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>350</x>
+      <y>260</y>
+      <w>1360</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Simulation = true
+bg=blue</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>270</y>
+      <w>1320</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+data = monitor():LaunchPlatformData</panel_attributes>
+    <additional_attributes>1300.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>290</y>
+      <w>400</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+addData(data:LaunchPlatformData)</panel_attributes>
+    <additional_attributes>380.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>330</y>
+      <w>180</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+monitorHolds()</panel_attributes>
+    <additional_attributes>10.0;30.0;60.0;30.0;60.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>460</y>
+      <w>200</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+alertSubscribers()</panel_attributes>
+    <additional_attributes>10.0;30.0;60.0;30.0;60.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>490</y>
+      <w>400</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+monitor():LaunchPlatformData</panel_attributes>
+    <additional_attributes>380.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>360</x>
+      <y>510</y>
+      <w>1510</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+publish(:LaunchPlatformData)</panel_attributes>
+    <additional_attributes>1490.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>810</x>
+      <y>600</y>
+      <w>1480</w>
+      <h>470</h>
+    </coordinates>
+    <panel_attributes>run() loop-&gt;while(true)
+bg=#00A0AA</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>850</x>
+      <y>1040</y>
       <w>340</w>
       <h>40</h>
     </coordinates>
@@ -419,8 +526,8 @@ sleep(millisecs:long)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>830</y>
+      <x>850</x>
+      <y>1070</y>
       <w>340</w>
       <h>40</h>
     </coordinates>
@@ -431,129 +538,250 @@ Interrupted Exception</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1150</x>
-      <y>440</y>
-      <w>280</w>
+      <x>1160</x>
+      <y>600</y>
+      <w>200</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-ha = measureHoldAngle():double</panel_attributes>
-    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
+monitorMechanism()</panel_attributes>
+    <additional_attributes>10.0;30.0;40.0;30.0;40.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>2140</x>
+      <y>20</y>
+      <w>230</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;DataFeeder&gt;&gt;
+_:LaunchMechanismDataFeeder_</panel_attributes>
+    <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1150</x>
-      <y>490</y>
+      <x>2250</x>
+      <y>60</y>
+      <w>30</w>
+      <h>1230</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;1210.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLFrame</id>
+    <coordinates>
+      <x>1140</x>
+      <y>650</y>
+      <w>1140</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>Simulation = true
+bg=blue</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>670</y>
+      <w>1120</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+data = monitor():LaunchMechanismData</panel_attributes>
+    <additional_attributes>1100.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>700</y>
+      <w>290</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+addData(data:LaunchMechanismData)</panel_attributes>
+    <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>730</y>
+      <w>150</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+checkErrors()</panel_attributes>
+    <additional_attributes>10.0;30.0;40.0;30.0;40.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>940</x>
+      <y>660</y>
+      <w>170</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Error Checking:
+0) Measured Weight
+1) Tension
+2) Hold Angle</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1100</x>
+      <y>690</y>
+      <w>100</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes>10.0;10.0;80.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>760</y>
       <w>270</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-ten = measureTension():double</panel_attributes>
-    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1150</x>
-      <y>540</y>
-      <w>330</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-mw = measureDownwardForce():double</panel_attributes>
+error = checkWeight():String</panel_attributes>
     <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>1160</x>
-      <y>470</y>
+      <y>790</y>
       <w>280</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-addData(:String,:Double)</panel_attributes>
-    <additional_attributes>260.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1150</x>
-      <y>520</y>
-      <w>290</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-addData(:String,:Double)</panel_attributes>
-    <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1150</x>
-      <y>570</y>
-      <w>290</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-addData(:String,:Double)</panel_attributes>
-    <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1150</x>
-      <y>590</y>
-      <w>150</w>
       <h>50</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-checkErrors()</panel_attributes>
+error = checkTension():String</panel_attributes>
+    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>820</y>
+      <w>290</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+error = checkHoldAngle():String</panel_attributes>
     <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1050</x>
-      <y>640</y>
-      <w>940</w>
-      <h>140</h>
+      <x>1140</x>
+      <y>870</y>
+      <w>730</w>
+      <h>90</h>
     </coordinates>
-    <panel_attributes>if errors</panel_attributes>
+    <panel_attributes>error != "" OR error != NULL
+--
+bg=green</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1150</x>
-      <y>640</y>
+      <x>1160</x>
+      <y>890</y>
       <w>290</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-addError(error:String, append:boolean)</panel_attributes>
+addError(:String,false:boolean)</panel_attributes>
+    <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>950</x>
+      <y>810</y>
+      <w>170</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Append based on
+whether data
+appended or aggregate</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>830</y>
+      <w>90</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10.0;10.0;70.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>920</y>
+      <w>710</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+publish(:RuntimeException)</panel_attributes>
+    <additional_attributes>690.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>960</y>
+      <w>200</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+alertSubscribers()</panel_attributes>
+    <additional_attributes>10.0;30.0;60.0;30.0;60.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1160</x>
+      <y>990</y>
+      <w>290</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+monitor():LaunchMechanismData</panel_attributes>
     <additional_attributes>270.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1150</x>
-      <y>670</y>
-      <w>640</w>
-      <h>50</h>
+      <x>1160</x>
+      <y>1010</y>
+      <w>710</w>
+      <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-publish(:RuntimeException)
-</panel_attributes>
-    <additional_attributes>620.0;20.0;10.0;20.0</additional_attributes>
+publish(:LaunchMechanismData)</panel_attributes>
+    <additional_attributes>690.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1750</x>
-      <y>700</y>
-      <w>230</w>
+      <x>1810</x>
+      <y>1040</y>
+      <w>260</w>
       <h>70</h>
     </coordinates>
     <panel_attributes>loop Subscribers</panel_attributes>
@@ -562,21 +790,21 @@ publish(:RuntimeException)
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1760</x>
-      <y>730</y>
-      <w>230</w>
+      <x>1830</x>
+      <y>1070</y>
+      <w>250</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-update(:RuntimeException)</panel_attributes>
-    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
+update(:LaunchMechanismData)</panel_attributes>
+    <additional_attributes>220.0;20.0;20.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>60</x>
-      <y>830</y>
-      <w>800</w>
+      <x>40</x>
+      <y>1120</y>
+      <w>410</w>
       <h>120</h>
     </coordinates>
     <panel_attributes>run()loop-&gt;while(true)
@@ -587,33 +815,57 @@ bg=orange</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>80</x>
-      <y>860</y>
-      <w>300</w>
+      <y>1150</y>
+      <w>310</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 data=monitor():LaunchPlatformData()</panel_attributes>
-    <additional_attributes>280.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>290.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>80</x>
-      <y>880</y>
-      <w>1710</w>
+      <y>1170</y>
+      <w>1790</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
-publish(:LaunchPlatformData</panel_attributes>
-    <additional_attributes>1690.0;20.0;10.0;20.0</additional_attributes>
+publish(:LaunchPlatformData)</panel_attributes>
+    <additional_attributes>1770.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>80</x>
+      <y>1190</y>
+      <w>800</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+sleep(millisecs:long)</panel_attributes>
+    <additional_attributes>780.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>80</x>
+      <y>1240</y>
+      <w>800</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+Interrupted Exception</panel_attributes>
+    <additional_attributes>10.0;20.0;780.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLFrame</id>
     <coordinates>
-      <x>1720</x>
-      <y>910</y>
-      <w>290</w>
-      <h>70</h>
+      <x>1830</x>
+      <y>1210</y>
+      <w>260</w>
+      <h>50</h>
     </coordinates>
     <panel_attributes>loop Subscribers</panel_attributes>
     <additional_attributes/>
@@ -621,37 +873,13 @@ publish(:LaunchPlatformData</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1760</x>
-      <y>940</y>
+      <x>1840</x>
+      <y>1230</y>
       <w>230</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 update(:LaunchPlatformData)</panel_attributes>
     <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>80</x>
-      <y>910</y>
-      <w>790</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-sleep(millisecs:long)</panel_attributes>
-    <additional_attributes>770.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>80</x>
-      <y>950</y>
-      <w>790</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-Interrupted Exception</panel_attributes>
-    <additional_attributes>10.0;20.0;770.0;20.0</additional_attributes>
   </element>
 </diagram>
