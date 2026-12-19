@@ -114,7 +114,7 @@ initializeComponent(file:String)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>350</x>
-      <y>990</y>
+      <y>1000</y>
       <w>340</w>
       <h>40</h>
     </coordinates>
@@ -148,7 +148,7 @@ IOException</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>350</x>
-      <y>1010</y>
+      <y>1020</y>
       <w>1360</w>
       <h>40</h>
     </coordinates>
@@ -258,7 +258,7 @@ new RocketHold(hold:int)</panel_attributes>
     <coordinates>
       <x>650</x>
       <y>330</y>
-      <w>1180</w>
+      <w>1210</w>
       <h>360</h>
     </coordinates>
     <panel_attributes>loop number of holds
@@ -353,7 +353,7 @@ new LaunchMechanismInitializable(hold:int)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1210</x>
-      <y>510</y>
+      <y>480</y>
       <w>500</w>
       <h>40</h>
     </coordinates>
@@ -376,7 +376,7 @@ initialize(file:String)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>660</x>
-      <y>610</y>
+      <y>630</y>
       <w>580</w>
       <h>40</h>
     </coordinates>
@@ -412,7 +412,7 @@ publish(:LaunchPlatformData)</panel_attributes>
     <id>UMLFrame</id>
     <coordinates>
       <x>1870</x>
-      <y>540</y>
+      <y>560</y>
       <w>220</w>
       <h>70</h>
     </coordinates>
@@ -449,7 +449,7 @@ bg=black</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>660</x>
-      <y>980</y>
+      <y>990</y>
       <w>400</w>
       <h>40</h>
     </coordinates>
@@ -472,14 +472,14 @@ initializeMechanisms(file:String)</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1030</x>
+      <x>660</x>
       <y>970</y>
-      <w>210</w>
+      <w>580</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=&lt;.
 IOException</panel_attributes>
-    <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;560.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -496,44 +496,8 @@ IOException</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>660</x>
+      <x>1210</x>
       <y>580</y>
-      <w>580</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-addRocket(:Rocket)</panel_attributes>
-    <additional_attributes>560.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1210</x>
-      <y>480</y>
-      <w>370</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-setInitializable(:LaunchMechanismInitializable)</panel_attributes>
-    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1210</x>
-      <y>530</y>
-      <w>360</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;&lt;-
-initializationStatus():LaunchMechanismData</panel_attributes>
-    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1210</x>
-      <y>560</y>
       <w>700</w>
       <h>40</h>
     </coordinates>
@@ -556,7 +520,7 @@ publish(:LaunchPlatformData)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1880</x>
-      <y>580</y>
+      <y>600</y>
       <w>190</w>
       <h>40</h>
     </coordinates>
@@ -568,7 +532,7 @@ update(:Initializable)</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1210</x>
-      <y>620</y>
+      <y>640</y>
       <w>500</w>
       <h>40</h>
     </coordinates>
@@ -646,6 +610,66 @@ new LaunchPlatformMonitorable()</panel_attributes>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;&lt;-
 setMonitorable(:Monitorable)</panel_attributes>
+    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>500</y>
+      <w>180</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+setMonitorable()</panel_attributes>
+    <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates>
+      <x>1460</x>
+      <y>530</y>
+      <w>220</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Monitorable
+_:LaunchMechanismMonitorable_</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>530</y>
+      <w>270</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+&lt;&lt;ctor&gt;&gt;
+new LaunchMechanimMonitorable()</panel_attributes>
+    <additional_attributes>250.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1560</x>
+      <y>570</y>
+      <w>30</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1210</x>
+      <y>560</y>
+      <w>180</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-
+alertSubscribers()</panel_attributes>
     <additional_attributes>10.0;30.0;50.0;30.0;50.0;10.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>
