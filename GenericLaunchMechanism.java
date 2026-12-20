@@ -84,7 +84,9 @@ implements Runnable{
                   }
                }
                if(check){
-                  //Do some stuff eventually
+                  this.monitorMechanism();
+                  this.checkErrors();
+                  this.alertSubscribers();
                   check = false;
                }
             }

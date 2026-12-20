@@ -70,6 +70,29 @@ public abstract class LaunchMechanism extends SystemComponent{
       //To be filled in
    }
 
+   //
+   //
+   //
+   protected void monitorMechanism(){
+      if(this.isSimulation){
+         //Test Prints to go here
+         try{
+            //The Monitor Runs off its own Thread...so the Monitor
+            //will grab its own lock to ensure no race condition
+            LaunchMechanismData data = null;
+            data = (LaunchMechanismData)this.dataFeeder.monitor();
+            synchronized(this.obj){
+               this.monitor.addData(data);
+            }
+         }
+         catch(ClassCastException cce){
+            cce.printStackTrace();
+            System.exit(1);
+         }
+      }
+      else{}
+   }
+
    //////////////////SystemComponent Methods Overrides////////////////
    //
    //
@@ -100,7 +123,7 @@ public abstract class LaunchMechanism extends SystemComponent{
          LaunchMechanismInitializable lmi = null;
          lmi = new LaunchMechanismInitializable(this.holdNumber);
          this.setInitializable(lmi);
-         synchrinized(this.obj){
+         synchronized(this.obj){
             this.initializable.initialize(file);
          }
       }
@@ -115,7 +138,8 @@ public abstract class LaunchMechanism extends SystemComponent{
       super.setInitializable(init);
       if(this.isSimulation){
          if(this.dataFeeder == null){
-            this.dataFeeder = new LaunchPlatformDataFeeder();
+            int hn = this.holdNumber;
+            this.dataFeeder = new LaunchMechanismDataFeeder(hn);
          }
          this.dataFeeder.addInitializable(this.initializable);
       }
