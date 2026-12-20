@@ -67,7 +67,9 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    //
    protected void checkErrors{
-      //To be filled in
+      //Check Weight
+      //Check Tension on the Arm
+      //Check Hold Angle
    }
 
    //
@@ -92,6 +94,11 @@ public abstract class LaunchMechanism extends SystemComponent{
       }
       else{}
    }
+
+   //
+   //
+   //
+   protected void setLimits(){}
 
    //////////////////SystemComponent Methods Overrides////////////////
    //
