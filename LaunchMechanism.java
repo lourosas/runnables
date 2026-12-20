@@ -24,8 +24,14 @@ import rosas.lou.runnables.*;
 import rosas.lou.clock.*;
 
 public abstract class LaunchMechanism extends SystemComponent{
-   protected int                   holdNumber;
-   protected Rocket                rocket;
+   protected int         holdNumber;
+   protected Rocket      rocket;
+   protected double      lowerLimitWeight;
+   protected double      upperLimitWeight;
+   protected double      lowerLimitTension;
+   protected double      upperLimitTension;
+   protected double      lowerLimitAngle;
+   protected double      upperLimitAngle;
 
    ///////////////////////////Public Methods//////////////////////////
    //
@@ -70,6 +76,13 @@ public abstract class LaunchMechanism extends SystemComponent{
       //Check Weight
       //Check Tension on the Arm
       //Check Hold Angle
+      double ll       = Double.NaN;
+      double ul       = Double.NaN;
+      String error    = null;
+      String pubError = null;
+      this.setLimits();
+      ll = this.lowerWeightLimit;
+      ul = this.upperWeightLimit;
    }
 
    //

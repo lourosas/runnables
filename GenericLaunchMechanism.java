@@ -31,12 +31,18 @@ implements Runnable{
    private boolean             _start;
 
    {
-      _kill      = false;
-      _rt0       = null;
-      _start     = false;
-      holdNumber = -1;
-      obj        = null;
-      rocket     = null;
+      _kill               = false;
+      _rt0                = null;
+      _start              = false;
+      holdNumber          = -1;
+      obj                 = null;
+      rocket              = null;
+      lowerLimitWeight    = Double.NaN;
+      upperLimitWeight    = Double.NaN;
+      lowerLimitTension   = Double.NaN;
+      upperLimitTension   = Double.NaN;
+      lowerLimitAngle     = Double.NaN;
+      upperLimitAngle     = Double.NaN;
    };
 
    ////////////////////////////Constructors///////////////////////////
