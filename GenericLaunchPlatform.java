@@ -81,6 +81,8 @@ implements Runnable{
                }
                if(check){
                   check = false;
+                  this.monitorPlatform();
+                  this.checkErrors();
                }
             }
             Thread.sleep(1);

@@ -69,6 +69,11 @@ public abstract class LaunchPlatform extends SystemComponent{
       }
    }
 
+   //Nothing to do here...already done in the Launch Mechanism Data
+   //
+   //
+   protected void checkErrors(){}
+
    //Nothing currently to check
    //Clearing House for the Launch Mechanisms (Essentially)
    //
@@ -113,7 +118,8 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    //
-   protected void measureRocketWeight(){
+   protected double measureRocketWeight(){
+      double measuredWeght = 0.;
       //This needs to be revisited!!!
       /*
       System.out.println("TEST PRINTS REMOVE");
@@ -126,6 +132,45 @@ public abstract class LaunchPlatform extends SystemComponent{
       System.out.println(this.rocket);
       System.out.println(this.rocket.initializationStatus());
       */
+      System.out.println("*****************************************");
+      System.out.println("Launch Platform:  measureRocketWeight()");
+      try{
+         rocket.monitor();
+         Iterator<LaunchMechanism> it = mechanisms.iterator();
+         while(it.hasNext()){
+            LaunchMechanismData data = null;
+            data = (LaunchMechanismData)it.next().monitor();
+         }
+      }
+      catch(NullPointerException npe){
+         measuredWeight = 0;
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      System.out.println("*****************************************");
+      return measuredWeight;
+   }
+
+   //
+   //
+   //
+   protected void monitorHolds(){
+      System.out.println("*****************************************");
+      System.out.println("LaunchPlatform:  Montor Holds");
+      double weight = this.measureRocketWeight();
+      System.out.println("*****************************************");
+   }
+
+   //
+   //
+   //
+   protected void monitorPlatform(){
+      System.out.println("*****************************************");
+      System.out.println("LaunchPlatform:  Monitor Platform");
+      this.monitorHolds();
+      System.out.println("*****************************************");
    }
 
    //////////////SystemComponent Methods Public Overrides/////////////
