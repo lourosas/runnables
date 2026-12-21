@@ -62,7 +62,7 @@ public abstract class LaunchPlatform extends SystemComponent{
          //Notify the Subscribers
          this.publisher.publish(lpd);
       }
-      catch(NullPointerExceptiion npe){}
+      catch(NullPointerException npe){}
       catch(ClassCastException cce){
          cce.printStackTrace();
          System.exit(1);
@@ -74,15 +74,10 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    protected void checkErrors(){}
 
-   //Nothing currently to check
-   //Clearing House for the Launch Mechanisms (Essentially)
-   //
-   protected void checkErrors(){}
-
    //
    //
    //
-   protected void initializeMechanisims(String file)
+   protected void initializeMechanisms(String file)
    throws IOException{
       LaunchPlatformData lpd = null;
       try{
@@ -90,7 +85,9 @@ public abstract class LaunchPlatform extends SystemComponent{
          for(int i = 0; i < lpd.holds(); ++i){
             LaunchMechanism lm = new GenericLaunchMechanism(i+1);
             lm.initializeComponent(file);
-            lm.addRocket(this.rocket);
+            if(this.rocket != null){
+               lm.addRocket(this.rocket);
+            }
             LaunchMechanismData data = null;
             data = (LaunchMechanismData)lm.initializationStatus();
             synchronized(this.obj){
@@ -104,7 +101,7 @@ public abstract class LaunchPlatform extends SystemComponent{
             catch(NullPointerException npe){
                synchronized(this.obj){
                   this.mechanisms = new LinkedList<LaunchMechanism>();
-                  this.machanisms.add(lm);
+                  this.mechanisms.add(lm);
                }
             }
          }
@@ -119,27 +116,18 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    protected double measureRocketWeight(){
-      double measuredWeght = 0.;
+      double measuredWeight = 0.;
       //This needs to be revisited!!!
-      /*
-      System.out.println("TEST PRINTS REMOVE");
-      try{
-         System.out.println(this.stateSubstate.state());
-      }
-      catch(NullPointerException npe){
-         System.out.println("State Substate NULL!");
-      }
-      System.out.println(this.rocket);
-      System.out.println(this.rocket.initializationStatus());
-      */
       System.out.println("*****************************************");
       System.out.println("Launch Platform:  measureRocketWeight()");
+      /*
       try{
          rocket.monitor();
          Iterator<LaunchMechanism> it = mechanisms.iterator();
          while(it.hasNext()){
             LaunchMechanismData data = null;
             data = (LaunchMechanismData)it.next().monitor();
+            measuredWeight += data.measuredWeight();
          }
       }
       catch(NullPointerException npe){
@@ -149,6 +137,7 @@ public abstract class LaunchPlatform extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
+      */
       System.out.println("*****************************************");
       return measuredWeight;
    }
@@ -156,11 +145,12 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    //
-   protected void monitorHolds(){
+   protected List<LaunchMechanismData> monitorHolds(){
+      List<LaunchMechanismData> data = null;
       System.out.println("*****************************************");
       System.out.println("LaunchPlatform:  Montor Holds");
-      double weight = this.measureRocketWeight();
       System.out.println("*****************************************");
+      return data;
    }
 
    //
@@ -169,7 +159,9 @@ public abstract class LaunchPlatform extends SystemComponent{
    protected void monitorPlatform(){
       System.out.println("*****************************************");
       System.out.println("LaunchPlatform:  Monitor Platform");
-      this.monitorHolds();
+      double weight = this.measureRocketWeight();
+      //this.monitorable.add("Total Weight",new Double(weight));
+      //List<LaunchMechanismData> data = this.monitorHolds();
       System.out.println("*****************************************");
    }
 

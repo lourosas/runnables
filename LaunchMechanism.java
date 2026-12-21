@@ -65,14 +65,14 @@ public abstract class LaunchMechanism extends SystemComponent{
       catch(NullPointerException npe){}
       catch(ClassCastException cce){
          cce.printStackTrace();
-         System.exit(1();
+         System.exit(1);
       }
    }
 
    //
    //
    //
-   protected void checkErrors{
+   protected void checkErrors(){
       //Check Weight
       //Check Tension on the Arm
       //Check Hold Angle
@@ -154,7 +154,7 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    //
    //
-   public setInitializable(Initializable init){
+   public void setInitializable(Initializable init){
       super.setInitializable(init);
       if(this.isSimulation){
          if(this.dataFeeder == null){

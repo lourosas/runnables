@@ -26,7 +26,8 @@ import java.time.format.*;
 import rosas.lou.runnables.*;
 import rosas.lou.clock.*;
 
-public class LaunchMechanismDataFeeder implements DataFeeder{
+public class LaunchMechanismDataFeeder implements DataFeeder,
+Runnable{
    private LaunchStateSubstate.State INIT             = null;
    private LaunchStateSubstate.State PREL             = null;
    private LaunchStateSubstate.State IGNI             = null;
@@ -41,15 +42,14 @@ public class LaunchMechanismDataFeeder implements DataFeeder{
    private LaunchStateSubstate.AscentSubstate    STG  = null;
    private LaunchStateSubstate.AscentSubstate    IGNE = null; 
 
-   private LaunchStateSubstate _cond;
 
-   private double _emptyWeight;
-   private int    _holds;
-   private double _holdsTolerance;
-   private double _loadedWeight;
-   private double _measuredWeight;
-   private double _platformTolerance;
-   private Random _random;
+   private Initializable           _initializable;
+   private LaunchMechanismData     _calcLaunchMechanismData;
+   private LaunchStateSubstate     _stateSubstate;
+   private Object                  _obj;  //Threading
+   private Thread                  _t0;
+
+   private int                     _number;
 
    {
       INIT = LaunchStateSubstate.State.INITIALIZE;
@@ -66,161 +66,47 @@ public class LaunchMechanismDataFeeder implements DataFeeder{
       STG  = LaunchStateSubstate.AscentSubstate.STAGING;
       IGNE = LaunchStateSubstate.AscentSubstate.IGNITEENGINES;
 
-      _cond              = null;
-      _emptyWeight       = Double.NaN;
-      _holds             = 0;
-      _holdsTolerance    = Double.NaN;
-      _loadedWeight      = Double.NaN;
-      _measuredWeight    = Double.NaN;
-      _platformTolerance = Double.NaN;
-      _random            = null;
+      _initalizable            = null;
+      _calcLaunchMechanismData = null;
+      _stateSubstate           = null;
+      _obj                     = null;
+      _t0                      = null;
+      _number                  = -1;
    };
+
    ///////////////////////////Constructors////////////////////////////
    //
    //
    //
-   public LaunchMechanismDataFeeder(){
-      this._random = new Random();
-   }
+   public LaunchMechanismDataFeeder(int holdNumber){}
 
    ///////////////////////////Public Methods//////////////////////////
 
    //////////////////////////Private Methods//////////////////////////
-   //
-   //
-   //
-   private void setEmptyWeight(Hashtable<String,String> ht){
-      String ew = ht.get("empty_weight");
-      try{
-         this._emptyWeight = Double.parseDouble(ew);
-      }
-      catch(NumberFormatException nfe){
-         this._emptyWeight = Double.NaN;
-      }
-   }
-
-   //
-   //
-   //
-   private void setHolds(Hashtable<String,String> ht){
-      String hlds = ht.get("number_of_holds");
-      try{
-         this._holds = Integer.parseInt(hlds);
-      }
-      catch(NumberFormatException nfe){
-         this._holds = 0;
-      }
-   }
-
-   //
-   //
-   //
-   private void setHoldsTolerance(Hashtable<String,String> ht){
-      String htol = ht.get("holds_tolerance");
-      try{
-         this._holdsTolerance = Double.parseDouble(htol);
-      }
-      catch(NumberFormatException nfe){
-         this._holdsTolerance = Double.NaN;
-      }
-   }
-
-   //
-   //
-   //
-   private void setTolerance(Hashtable<String,String> ht){
-      String tol = ht.get("total_tolerance");
-      try{
-         this._platformTolerance = Double.parseDouble(tol);
-      }
-      catch(NumberFormatException nfe){
-         this._platformTolerance = Double.NaN;
-      }
-   }
-
-   //
-   //
-   //
-   private void setLoadedWeight(Hashtable<String,String> ht){
-      String lw = ht.get("loaded_weight");
-      try{
-         this._loadedWeight = Double.parseDouble(lw);
-      }
-      catch(NumberFormatException nfe){
-         this._loadedWeight = Double.NaN;
-      }
-   }
 
    ////////////////DataFeeder Interface Implementation////////////////
-   //
-   //
-   //
-   public double angleOfHolds(){ return Double.NaN; }
+   ///
+   ///
+   ///
+   public void addInitializable(Initializable init){}
 
    //
    //
    //
-   public double emptyWeight(){ return Double.NaN; }
-
-   //
-   //
-   //
-   public double holdsTolerance(){ return Double.NaN; }
-
-   //
-   //
-   //
-   public void initialize(String file){
-      try{
-         LaunchSimulatorJsonFileReader read = null;
-         read = new LaunchSimulatorJsonFileReader(file);
-         Hashtable<String,String> ht = null;
-         ht = read.readRocketInfo();
-         System.out.println(ht);
-         this.setEmptyWeight(ht);
-         this.setLoadedWeight(ht);
-         ht = read.readLaunchingMechanismInfo();
-         System.out.println(ht);
-         this.setHolds(ht);
-         this.setTolerance(ht);
-         this.setHoldsTolerance(ht);
-      }
-      catch(IOException ioe){ ioe.printStackTrace(); }
+   public Object monitor(){
+      return null;
    }
 
    //
    //
    //
-   public double loadedWeight(){ return Double.NaN; }
-
-   //
-   //
-   //
-   public int numberOfHolds(){ return 0; }
-
-   //
-   //
-   //
-   public int numberOfStages(){ return 0; }
-
-   //
-   //
-   //
-   public double platformTolerance(){ return Double.NaN; }
+   public void setStateSubstate(LauchStateSubstate){}
    
-   //
-   //
-   //
-   public void setStateSubstate(LaunchStateSubstate cond){
-      this._cond = cond;
-   }
-
-   //
-   //
-   //
-   public double weight(){
-      System.out.println(this._cond);
-      return Double.NaN;
-   }
+   /////////////////Runnable Interface Implementation/////////////////
+   ///
+   ///
+   ///
+   public void run(){}
 }
+
 //////////////////////////////////////////////////////////////////////
