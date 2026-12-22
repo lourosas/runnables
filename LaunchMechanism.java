@@ -81,8 +81,8 @@ public abstract class LaunchMechanism extends SystemComponent{
       String error    = null;
       String pubError = null;
       this.setLimits();
-      ll = this.lowerWeightLimit;
-      ul = this.upperWeightLimit;
+      ll = this.lowerLimitWeight;
+      ul = this.upperLimitWeight;
    }
 
    //

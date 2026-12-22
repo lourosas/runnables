@@ -100,7 +100,7 @@ Runnable{
    //
    //
    //
-   public void setStateSubstate(LauchStateSubstate){}
+   public void setStateSubstate(LaunchStateSubstate state){}
    
    /////////////////Runnable Interface Implementation/////////////////
    ///
