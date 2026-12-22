@@ -54,6 +54,7 @@ implements Runnable{
    private void setUpThread(){
       String name = new String("Generic Launch Platform");
       this._rt0   = new Thread(this, name);
+      this._rt0.start();
    }
 
    //////////////////////Launch Platform Overrides////////////////////
@@ -83,6 +84,7 @@ implements Runnable{
                   check = false;
                   this.monitorPlatform();
                   this.checkErrors();
+                  this.alertSubscribers();
                }
             }
             Thread.sleep(1);

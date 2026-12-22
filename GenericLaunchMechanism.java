@@ -66,6 +66,7 @@ implements Runnable{
    public void setUpThread(){
       String name = new String("Generic Launch Mechanism");
       this._rt0   = new Thread(this, name);
+      this._rt0.start();
    }
 
    //////////////////////Launch Mechanism Overrides///////////////////
@@ -90,9 +91,11 @@ implements Runnable{
                   }
                }
                if(check){
+                  /* Temporary
                   this.monitorMechanism();
                   this.checkErrors();
                   this.alertSubscribers();
+                  */
                   check = false;
                }
             }

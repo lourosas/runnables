@@ -161,7 +161,8 @@ public abstract class LaunchPlatform extends SystemComponent{
       System.out.println("LaunchPlatform:  Monitor Platform");
       double weight = this.measureRocketWeight();
       //this.monitorable.add("Total Weight",new Double(weight));
-      //List<LaunchMechanismData> data = this.monitorHolds();
+      List<LaunchMechanismData> data = this.monitorHolds();
+      //this.monitorable.add("Launch Mechanism", data);
       System.out.println("*****************************************");
    }
 

@@ -156,6 +156,7 @@ implements Runnable{
       }
       catch(ClassCastException cce){
          cce.printStackTrace();
+         System.exit(1);
       }
    }
 
@@ -191,6 +192,7 @@ implements Runnable{
       }
       catch(ClassCastException cce){
          cce.printStackTrace();
+         System.exit(1);
       }
    }
 
