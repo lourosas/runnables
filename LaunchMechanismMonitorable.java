@@ -23,6 +23,42 @@ import java.io.*;
 import rosas.lou.runnables.*;
 
 public class LaunchMechanismMonitorable implements Monitorable{
+   private Object              _obj;
+   private LaunchMechanismData _launchMechanismData;
 
+   {
+      _obj                 = null;
+      _launchMechanismData = null;
+   };
+
+   ////////////////////////////Constructors///////////////////////////
+   ///
+   ///
+   public LaunchMechanismMonitorable(){
+      this._obj = new Object();
+   }
+
+   ////////////////Monitorable Interface Implementation///////////////
+   ///
+   ///
+   ///
+   public void addData(Object data){}
+
+   //
+   //
+   //
+   public void addData(String type, Object data){}
+
+   //
+   //
+   //
+   public void addError(String type, boolean toAppend){}
+
+   //
+   //
+   //
+   public Object monitor(){
+      return null;
+   }
 }
 //////////////////////////////////////////////////////////////////////

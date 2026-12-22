@@ -42,7 +42,7 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
    private LaunchStateSubstate.AscentSubstate    IGNE = null; 
 
    private Initializable           _initializable;
-   private LaunchPlatformData      _calLaunchPlatformData;
+   private LaunchPlatformData      _calcLaunchPlatformData;
    private LaunchStateSubstate     _stateSubstate;
    private Object                  _obj;  //Threading
    private Thread                  _t0;
@@ -68,5 +68,39 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
       _obj                     = null;
       _t0                      = null;
    };
+
+   ////////////////////////////Constructors///////////////////////////
+   ///
+   ///
+   ///
+   public LaunchPlatformDataFeeder(){}
+
+   ///////////////////////////Public Methods//////////////////////////
+
+   //////////////////////////Private Methods//////////////////////////
+
+   ////////////////DataFeeder Interface Implementation////////////////
+   ///
+   ///
+   ///
+   public void addInitializable(Initializable init){}
+
+   //
+   //
+   //
+   public Object monitor(){
+      return null;
+   }
+
+   //
+   //
+   //
+   public void setStateSubstate(LaunchStateSubstate state){}
+
+   /////////////////Runnable Interface Implementation/////////////////
+   ///
+   ///
+   ///
+   public void run(){}
 }
 //////////////////////////////////////////////////////////////////////

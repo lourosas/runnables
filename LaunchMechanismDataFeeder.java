@@ -66,7 +66,7 @@ Runnable{
       STG  = LaunchStateSubstate.AscentSubstate.STAGING;
       IGNE = LaunchStateSubstate.AscentSubstate.IGNITEENGINES;
 
-      _initalizable            = null;
+      _initializable           = null;
       _calcLaunchMechanismData = null;
       _stateSubstate           = null;
       _obj                     = null;

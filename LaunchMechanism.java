@@ -97,7 +97,7 @@ public abstract class LaunchMechanism extends SystemComponent{
             LaunchMechanismData data = null;
             data = (LaunchMechanismData)this.dataFeeder.monitor();
             synchronized(this.obj){
-               this.monitor.addData(data);
+               this.monitorable.addData(data);
             }
          }
          catch(ClassCastException cce){
