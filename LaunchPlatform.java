@@ -48,6 +48,8 @@ public abstract class LaunchPlatform extends SystemComponent{
    ///
    ///
    protected void alertSubscribers(){
+      System.out.println("*****************************************");
+      System.out.println("Launch Platform:  alertSubscribers()");
       try{
          LaunchPlatformData lpd = null;
          //Once the State is set, the Monitorable Thread is running
@@ -67,6 +69,7 @@ public abstract class LaunchPlatform extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
+      System.out.println("*****************************************");
    }
 
    //Nothing to do here...already done in the Launch Mechanism Data

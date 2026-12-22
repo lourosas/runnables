@@ -121,6 +121,42 @@ implements Runnable{
    //
    //
    private void initializeLaunchPlatform(String file){
+      //If the Rocket is NULL, go ahead and set the Rocket first...
+      //Need the Rocket for the Platform to initialize (essentially)
+      if(this.rocket == null){
+         this.initializeRocket(file);
+      }
+      if(this.launchPlatform == null){
+         this.setLaunchPlatform(new GenericLaunchPlatform());
+      }
+      try{
+         Rocket r = (Rocket)this.rocket;
+         ((LaunchPlatform)this.launchPlatform).addRocket(r);
+         this.launchPlatform.initializeComponent(file);
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      catch(IOException ioe){
+         this.publisher.publish(ioe);
+      }
+      try{
+         this.launchPlatform.setStateSubstate(this.stateSubstate);
+      }
+      catch(NullPointerException npe){
+         npe.printStackTrace();
+      }
+      try{
+         Object o = this.launchPlatform.initializationStatus();
+         LaunchPlatformData launchPlatformData=(LaunchPlatformData)o;
+         this.publisher.publish(launchPlatformData);
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      /*
       try{
          Rocket r = (Rocket)this.rocket;
          ((LaunchPlatform)this.launchPlatform).addRocket(r);
@@ -158,29 +194,22 @@ implements Runnable{
          cce.printStackTrace();
          System.exit(1);
       }
+      */
    }
 
    //
    //
    //
    private void initializeRocket(String file){
+      if(this.rocket == null){
+         this.setRocket(new GenericRocket());
+      }
       try{
          this.rocket.initializeComponent(file);
-      }
-      catch(NullPointerException npe){
-         this.setRocket(new GenericRocket());
-         try{
-            this.rocket.initializeComponent(file);
-         }
-         catch(IOException ioe){
-            this.publisher.publish(ioe);
-         }
+         this.rocket.setStateSubstate(this.stateSubstate);
       }
       catch(IOException ioe){
          this.publisher.publish(ioe);
-      }
-      try{
-         this.rocket.setStateSubstate(this.stateSubstate);
       }
       catch(NullPointerException npe){
          npe.printStackTrace();
