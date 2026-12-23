@@ -123,9 +123,10 @@ public abstract class LaunchPlatform extends SystemComponent{
       //This needs to be revisited!!!
       System.out.println("*****************************************");
       System.out.println("Launch Platform:  measureRocketWeight()");
-      /*
       try{
-         rocket.monitor();
+         if(this.rocket == null){
+            throw new NullPointerException("No Rocket On Platform");
+         }
          Iterator<LaunchMechanism> it = mechanisms.iterator();
          while(it.hasNext()){
             LaunchMechanismData data = null;
@@ -134,13 +135,14 @@ public abstract class LaunchPlatform extends SystemComponent{
          }
       }
       catch(NullPointerException npe){
+         //May or may not keep
+         npe.printStackTrace();
          measuredWeight = 0;
       }
       catch(ClassCastException cce){
          cce.printStackTrace();
          System.exit(1);
       }
-      */
       System.out.println("*****************************************");
       return measuredWeight;
    }
@@ -163,6 +165,7 @@ public abstract class LaunchPlatform extends SystemComponent{
       System.out.println("*****************************************");
       System.out.println("LaunchPlatform:  Monitor Platform");
       double weight = this.measureRocketWeight();
+      System.out.println("Measured Weight:  "+weight);
       //this.monitorable.add("Total Weight",new Double(weight));
       List<LaunchMechanismData> data = this.monitorHolds();
       //this.monitorable.add("Launch Mechanism", data);
