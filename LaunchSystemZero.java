@@ -156,45 +156,6 @@ implements Runnable{
          cce.printStackTrace();
          System.exit(1);
       }
-      /*
-      try{
-         Rocket r = (Rocket)this.rocket;
-         ((LaunchPlatform)this.launchPlatform).addRocket(r);
-         this.launchPlatform.initializeComponent(file);
-      }
-      catch(NullPointerException npe){
-         this.setLaunchPlatform(new GenericLaunchPlatform());
-         try{
-            Rocket r = (Rocket)this.rocket;
-            ((LaunchPlatform)this.launchPlatform).addRocket(r);
-            this.launchPlatform.initializeComponent(file);
-         }
-         catch(IOException ioe){
-            this.publisher.publish(ioe);
-         }
-         catch(ClassCastException cce){
-            cce.printStackTrace();
-         }
-      }
-      catch(IOException ioe){
-         this.publisher.publish(ioe);
-      }
-      try{
-         this.launchPlatform.setStateSubstate(this.stateSubstate);
-      }
-      catch(NullPointerException npe){
-         npe.printStackTrace();
-      }
-      try{
-         Object o = this.launchPlatform.initializationStatus();
-         LaunchPlatformData launchPlatformData=(LaunchPlatformData)o;
-         this.publisher.publish(launchPlatformData);
-      }
-      catch(ClassCastException cce){
-         cce.printStackTrace();
-         System.exit(1);
-      }
-      */
    }
 
    //
