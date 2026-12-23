@@ -91,11 +91,9 @@ implements Runnable{
                   }
                }
                if(check){
-                  /* Temporary
                   this.monitorMechanism();
                   this.checkErrors();
                   this.alertSubscribers();
-                  */
                   check = false;
                }
             }

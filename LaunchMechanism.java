@@ -48,6 +48,8 @@ public abstract class LaunchMechanism extends SystemComponent{
    ///
    ///
    protected void alertSubscribers(){
+      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("Launch Mechanism:  alertSubscribers()");
       try{
          LaunchMechanismData lmd = null;
          //Once the State is set, the Monitorable Thread is running
@@ -67,12 +69,15 @@ public abstract class LaunchMechanism extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
+      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
    }
 
    //
    //
    //
    protected void checkErrors(){
+      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("Launch Mechanism:  checkErrors()");
       //Check Weight
       //Check Tension on the Arm
       //Check Hold Angle
@@ -83,18 +88,68 @@ public abstract class LaunchMechanism extends SystemComponent{
       this.setLimits();
       ll = this.lowerLimitWeight;
       ul = this.upperLimitWeight;
+      error = this.checkWeight(ll, ul);
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      ll = this.lowerLimitTension;
+      ul = this.upperLimitTension;
+      error = this.checkTension(ll, ul);
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      ll = this.lowerLimitAngle;
+      ul = this.upperLimitAngle;
+      error = this.checkHoldAngle(ll, ul);
+      if(error != null){
+         pubError = (pubError != null) ? pubError+"\n"+error : error;
+      }
+      if(pubError != null){
+         try{
+            synchronized(this.obj){
+               this.monitorable.addError(pubError,false);
+               this.publisher.publish(new RuntimeException(pubError));
+            }
+         }
+         catch(NullPointerException npe){}
+      }
+      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+   }
+
+   //
+   //
+   //
+   private String checkHoldAngle(double ll, double ul){
+      return null;
+   }
+
+   //
+   //
+   //
+   protected String checkTension(double ll, double ul){
+      return null;
+   }
+
+   //
+   //
+   //
+   protected String checkWeight(double ll, double ul){
+      return null;
    }
 
    //
    //
    //
    protected void monitorMechanism(){
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("Launch Mechanism:  monitorMechansim()");
       if(this.isSimulation){
          //Test Prints to go here
          try{
             //The Monitor Runs off its own Thread...so the Monitor
             //will grab its own lock to ensure no race condition
             LaunchMechanismData data = null;
+            System.out.println("Data Feeder: "+this.dataFeeder);
             data = (LaunchMechanismData)this.dataFeeder.monitor();
             synchronized(this.obj){
                this.monitorable.addData(data);
@@ -106,12 +161,44 @@ public abstract class LaunchMechanism extends SystemComponent{
          }
       }
       else{}
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
    //
    //
    //
-   protected void setLimits(){}
+   protected void setLimits(){
+      double angle = Double.NaN; //more to add
+      double tol   = Double.NaN;
+      try{
+         //Will NEED TO COMPARE against the Initialized data
+         LaunchMechanismData data = null;
+         synchronized(this.obj){
+            data = (LaunchMechanismData)this.initializationStatus();
+         }
+         angle = data.angle();
+         tol   = data.tolerance();
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      if(this.getStateSubstate() != null){
+         if(this.getStateSubstate().state() == INIT){
+            if(this.rocket == null){
+               this.lowerLimitWeight   = 0.;
+               this.upperLimitWeight   = 0.001;
+               this.lowerLimitTension  = 0.;
+               this.upperLimitTension  = 0.001;
+               this.lowerLimitAngle    = angle*tol;
+               this.upperLimitAngle    = (2-tol)*angle;
+            }
+            else{
+
+            }
+         }
+      }
+   }
 
    //////////////////SystemComponent Methods Overrides////////////////
    //

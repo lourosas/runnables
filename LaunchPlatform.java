@@ -118,7 +118,7 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    //
-   protected double measureRocketWeight(){
+   protected double measureRocketWeight(List<LaunchMechanismData> data){
       double measuredWeight = 0.;
       //This needs to be revisited!!!
       System.out.println("*****************************************");
@@ -127,11 +127,9 @@ public abstract class LaunchPlatform extends SystemComponent{
          if(this.rocket == null){
             throw new NullPointerException("No Rocket On Platform");
          }
-         Iterator<LaunchMechanism> it = mechanisms.iterator();
+         Iterator<LaunchMechanismData> it = data.iterator();
          while(it.hasNext()){
-            LaunchMechanismData data = null;
-            data = (LaunchMechanismData)it.next().monitor();
-            measuredWeight += data.measuredWeight();
+            measuredWeight += it.next().measuredWeight();
          }
       }
       catch(NullPointerException npe){
@@ -143,6 +141,7 @@ public abstract class LaunchPlatform extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
+      System.out.println("Measured Weight:  "+measuredWeight);
       System.out.println("*****************************************");
       return measuredWeight;
    }
@@ -153,7 +152,24 @@ public abstract class LaunchPlatform extends SystemComponent{
    protected List<LaunchMechanismData> monitorHolds(){
       List<LaunchMechanismData> data = null;
       System.out.println("*****************************************");
-      System.out.println("LaunchPlatform:  Montor Holds");
+      System.out.println("LaunchPlatform:  Monitor Holds");
+      try{
+         data = new LinkedList<LaunchMechanismData>();
+         Iterator<LaunchMechanism> it = this.mechanisms.iterator();
+         while(it.hasNext()){
+            LaunchMechanismData current = null;
+            current = (LaunchMechanismData)it.next().monitor();
+            data.add(current);
+         }
+      }
+      catch(NullPointerException npe){
+         npe.printStackTrace();
+         data = null;
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
       System.out.println("*****************************************");
       return data;
    }
@@ -163,14 +179,41 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    protected void monitorPlatform(){
       System.out.println("*****************************************");
-      System.out.println("LaunchPlatform:  Monitor Platform");
-      double weight = this.measureRocketWeight();
-      System.out.println("Measured Weight:  "+weight);
-      //this.monitorable.add("Total Weight",new Double(weight));
-      List<LaunchMechanismData> data = this.monitorHolds();
-      //this.monitorable.add("Launch Mechanism", data);
+      System.out.println("Launch Platform:  monitorPlatform()");
+      if(this.isSimulation){
+         try{
+            //Basically, just get the initialized data into the
+            //Monitorable
+            LaunchPlatformData data = null;
+            data = (LaunchPlatformData)this.dataFeeder.monitor();
+            synchronized(this.obj){
+               this.monitorable.addData(data);
+            }
+         }
+         catch(ClassCastException cce){
+            cce.printStackTrace();
+            System.exit(1);
+         }
+      }
+      else{}
+      this.setPlatformData();
       System.out.println("*****************************************");
    }
+
+   //
+   //
+   //
+   protected void setPlatformData(){
+      //double weight = this.measureRocketWeight();
+      List<LaunchMechanismData> data = this.monitorHolds();
+      double weight = this.measureRocketWeight(data);
+      synchronized(this.obj){
+         Double theWeight = Double.valueOf(weight);
+         this.monitorable.addData("Total Weight",theWeight);
+         this.monitorable.addData("Launch Mechanism", data);
+      }
+   }
+
 
    //////////////SystemComponent Methods Public Overrides/////////////
    //
