@@ -149,7 +149,6 @@ public abstract class LaunchMechanism extends SystemComponent{
             //The Monitor Runs off its own Thread...so the Monitor
             //will grab its own lock to ensure no race condition
             LaunchMechanismData data = null;
-            System.out.println("Data Feeder: "+this.dataFeeder);
             data = (LaunchMechanismData)this.dataFeeder.monitor();
             synchronized(this.obj){
                this.monitorable.addData(data);
@@ -168,13 +167,19 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    //
    protected void setLimits(){
-      double angle = Double.NaN; //more to add
-      double tol   = Double.NaN;
+      double angle              = Double.NaN; //more to add
+      double tol                = Double.NaN;
+      double weight             = Double.NaN;
+      double tension            = Double.NaN;
+      LaunchMechanismData data  = null;
+      RocketData rdata          = null;
       try{
          //Will NEED TO COMPARE against the Initialized data
-         LaunchMechanismData data = null;
          synchronized(this.obj){
-            data = (LaunchMechanismData)this.initializationStatus();
+            data  = (LaunchMechanismData)this.initializationStatus();
+            if(this.rocket != null){
+               rdata = this.rocket.initializationStatus();
+            }
          }
          angle = data.angle();
          tol   = data.tolerance();
@@ -183,20 +188,22 @@ public abstract class LaunchMechanism extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
+      this.lowerLimitAngle = angle*tol;
+      this.upperLimitAngle = (2-tol)*angle;
       if(this.getStateSubstate() != null){
          if(this.getStateSubstate().state() == INIT){
-            if(this.rocket == null){
-               this.lowerLimitWeight   = 0.;
-               this.upperLimitWeight   = 0.001;
-               this.lowerLimitTension  = 0.;
-               this.upperLimitTension  = 0.001;
-               this.lowerLimitAngle    = angle*tol;
-               this.upperLimitAngle    = (2-tol)*angle;
+            if(rdata == null){
+               weight = 0.;
             }
             else{
-
+               weight  = rdata.emptyWeight();
             }
          }
+         tension = weight/Math.sin(Math.toRadians(angle));
+         this.lowerLimitWeight  = weight*tol;
+         this.upperLimitWeight  = (weight==0)?0.001:(2-tol)*weight;
+         this.lowerLimitTension = tol*tension;
+         this.lowerLimitTension = (tension==0)?0.001:(2-tol)*tension;
       }
    }
 
@@ -220,7 +227,6 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    //
    public void initializeComponent(String file)throws IOException{
-      System.out.println("LaunchMechanism Initialize: "+file);
       try{
          synchronized(this.obj){
             this.initializable.initialize(file);

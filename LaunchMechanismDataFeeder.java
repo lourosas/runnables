@@ -48,6 +48,12 @@ Runnable{
    private LaunchStateSubstate     _stateSubstate;
    private Object                  _obj;  //Threading
    private Thread                  _t0;
+   
+   private int                     _timerCompare;
+   private double                  _lowerLimitAngle;
+   private double                  _upperLimitAngle;
+   private double                  _lowerLimitWeight;
+   private double                  _upperLimitWeight;
 
    private int                     _number;
 
@@ -71,6 +77,12 @@ Runnable{
       _stateSubstate           = null;
       _obj                     = null;
       _t0                      = null;
+
+      _timerCompare            = -1;
+      _lowerLimitAngle         = Double.NaN;
+      _upperLimitAngle         = Double.NaN;
+      _lowerLimitWeight        = Double.NaN;
+      _upperLimitWeight        = Double.NaN;
       _number                  = -1;
    };
 
@@ -78,22 +90,51 @@ Runnable{
    //
    //
    //
-   public LaunchMechanismDataFeeder(int holdNumber){}
+   public LaunchMechanismDataFeeder(int holdNumber){
+      this.setUpNumber(holdNumber);
+      this.setUpThread();
+   }
 
    ///////////////////////////Public Methods//////////////////////////
 
    //////////////////////////Private Methods//////////////////////////
+   ///
+   ///
+   ///
+   private void setLimits(){}
+
+   ///
+   ///
+   ///
+   private void setUpNumber(int armNumber){
+      //Just to try something new...
+      this._number = armNumber < 0 ? -1 : armNumber;
+   }
+
+   ///
+   ///
+   ///
+   private void setUpThread(){
+      this._obj = new Object();
+      this._t0  = new Thread(this);
+      this._t0.start();
+   }
 
    ////////////////DataFeeder Interface Implementation////////////////
    ///
    ///
    ///
-   public void addInitializable(Initializable init){}
+   public void addInitializable(Initializable init){
+      this._initializable = init;
+   }
 
    //
    //
    //
    public Object monitor(){
+      //Check Weight
+      //Check Arm Tension
+      //Check Hold Angle
       return null;
    }
 
@@ -106,7 +147,18 @@ Runnable{
    ///
    ///
    ///
-   public void run(){}
+   public void run(){
+      boolean check   = false;
+      int     counter = 0;
+      int     compare = -1;
+      try{
+         while(true){
+            this.setLimits();
+            Thread.sleep(1);
+         }
+      }
+      catch(InterruptedException ie){}
+   }
 }
 
 //////////////////////////////////////////////////////////////////////
