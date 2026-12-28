@@ -257,7 +257,7 @@ public abstract class LaunchMechanism extends SystemComponent{
    //
    public void setSimulation(boolean isSim){
       super.setSimulation(isSim);
-      if(this.isSimulation && this.initializable == null){
+      if(this.isSimulation && this.initializable != null){
          //Grab or create the Data Feeder
          //Add initializable to the Data Feedeer
          //Set the State Substate to the Data Feeder

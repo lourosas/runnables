@@ -118,7 +118,7 @@ public abstract class LaunchPlatform extends SystemComponent{
    //
    //
    //
-   protected double measureRocketWeight(List<LaunchMechanismData> data){
+   protected double measureRocketWeight(List<LaunchMechanismData> li){
       double measuredWeight = 0.;
       //This needs to be revisited!!!
       System.out.println("*****************************************");
@@ -127,7 +127,7 @@ public abstract class LaunchPlatform extends SystemComponent{
          if(this.rocket == null){
             throw new NullPointerException("No Rocket On Platform");
          }
-         Iterator<LaunchMechanismData> it = data.iterator();
+         Iterator<LaunchMechanismData> it = li.iterator();
          while(it.hasNext()){
             measuredWeight += it.next().measuredWeight();
          }
