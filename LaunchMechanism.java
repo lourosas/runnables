@@ -178,7 +178,7 @@ public abstract class LaunchMechanism extends SystemComponent{
          synchronized(this.obj){
             data  = (LaunchMechanismData)this.initializationStatus();
             if(this.rocket != null){
-               rdata = this.rocket.initializationStatus();
+               rdata = (RocketData)this.rocket.initializationStatus();
             }
          }
          angle = data.angle();

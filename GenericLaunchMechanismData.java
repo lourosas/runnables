@@ -31,6 +31,7 @@ public class GenericLaunchMechanismData extends LaunchMechanismData{
       double         angle,
       String         error,
       boolean        isError,
+      int            holds,
       double         measuredWeight,
       int            number,
       double         tension,
@@ -39,6 +40,7 @@ public class GenericLaunchMechanismData extends LaunchMechanismData{
       this.angle(angle);
       this.error(error);
       this.isError(isError);
+      this.holds(holds);
       this.measuredWeight(measuredWeight);
       this.number(number);
       this.tension(tension);

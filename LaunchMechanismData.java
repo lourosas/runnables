@@ -25,6 +25,7 @@ public abstract class LaunchMechanismData{
    double              _angle;
    String              _error;
    boolean             _isError;
+   int                 _holds;  //Total Number of Holds
    double              _measuredWeight;
    int                 _number; //Hold number
    double              _tension;
@@ -34,6 +35,7 @@ public abstract class LaunchMechanismData{
       _angle          = Double.NaN;
       _error          = null;
       _isError        = false;
+      _holds          = -1;
       _measuredWeight = Double.NaN;
       _number         = -1;
       _tension        = Double.NaN;
@@ -55,6 +57,11 @@ public abstract class LaunchMechanismData{
    //
    //
    public boolean isError(){ return this._isError; }
+
+   //
+   //
+   //
+   public int holds(){ return this._holds; }
 
    //
    //
@@ -83,6 +90,7 @@ public abstract class LaunchMechanismData{
       String data = new String("\n Launch Mechnanism Data");
       data += "\n-----------------------------------------";
       data += "\nHold:            "+this.number();
+      data += "\nTotal Holds:     "+this.holds();
       double a = this.angle();
       data += "\nAngle:           "+String.format("%.2f",a);
       double mw = this.measuredWeight();
@@ -115,6 +123,15 @@ public abstract class LaunchMechanismData{
    //
    //
    protected void isError(boolean isE){ this._isError = isE; }
+
+   //
+   //
+   //
+   protected void holds(int hn){
+      if(hn > 0){
+         this._holds = hn;
+      }
+   }
 
    //
    //

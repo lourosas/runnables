@@ -77,6 +77,24 @@ public class LaunchMechanismInitializable implements Initializable{
    //
    //
    //
+   private int getTotalHolds(Hashtable<String,String> ht){
+      int holds = -1;
+      try{
+         holds = Integer.parseInt(ht.get("number_of_holds"));
+      }
+      catch(NumberFormatException nfe){
+         holds = -1; 
+      }
+      catch(NullPointerException npe){
+         npe.printStackTrace();
+         holds = -1;
+      }
+      return holds;
+   }
+
+   //
+   //
+   //
    private void initializeLaunchMechanism(String file)
    throws IOException{
       LaunchSimulatorJsonFileReader read = null;
@@ -85,6 +103,7 @@ public class LaunchMechanismInitializable implements Initializable{
       double  agl   = this.getAngle(ht);
       String  err   = null;
       boolean isE   = false;
+      int     hlds  = this.getTotalHolds(ht);
       double  mWgt  = Double.NaN;
       int     num   = this._holdNumber;
       double  ten   = Double.NaN;
@@ -93,6 +112,7 @@ public class LaunchMechanismInitializable implements Initializable{
       lmd = new GenericLaunchMechanismData(agl, //Hold Angle
                                            err, //Error String
                                            isE, //Current Error
+                                           hlds,//Total Holds
                                            mWgt,//Measured Weight
                                            num, //Hold Number
                                            ten, //Tension
