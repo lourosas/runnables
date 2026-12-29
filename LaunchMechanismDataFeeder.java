@@ -47,6 +47,7 @@ Runnable{
    private LaunchMechanismData     _calcLaunchMechanismData;
    private LaunchStateSubstate     _stateSubstate;
    private Object                  _obj;  //Threading
+   private Rocket                  _rocket;
    private Thread                  _t0;
    
    private int                     _timerCompare;
@@ -76,6 +77,7 @@ Runnable{
       _calcLaunchMechanismData = null;
       _stateSubstate           = null;
       _obj                     = null;
+      _rocket                  = null;
       _t0                      = null;
 
       _timerCompare            = -1;
@@ -126,6 +128,17 @@ Runnable{
    ///
    public void addInitializable(Initializable init){
       this._initializable = init;
+   }
+
+   ///
+   ///
+   ///
+   public void addRocket(Rocket rckt){
+      if(this._rocket == null){
+         this._rocket = rckt;
+         System.out.println(this._rocket);
+         System.exit(0);
+      }
    }
 
    //

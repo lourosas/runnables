@@ -40,6 +40,9 @@ public abstract class LaunchMechanism extends SystemComponent{
    public void addRocket(Rocket rckt){
       if(rckt != null){
          this.rocket = rckt;
+         if(this.isSimulation && this.dataFeeder != null){
+            this.dataFeeder.addRocket(rckt);
+         }
       }
    }
 
@@ -240,6 +243,8 @@ public abstract class LaunchMechanism extends SystemComponent{
             this.initializable.initialize(file);
          }
       }
+      LaunchMechanismData lmd = null;
+      lmd = (LaunchMechanismData)this.initializable.initialized();
       this.setMonitorable();
       this.alertSubscribers();
    }
@@ -253,6 +258,10 @@ public abstract class LaunchMechanism extends SystemComponent{
          if(this.dataFeeder == null){
             int hn = this.holdNumber;
             this.dataFeeder = new LaunchMechanismDataFeeder(hn);
+            if(this.rocket != null){
+               System.out.println("Line 261");
+               this.dataFeeder.addRocket(this.rocket);
+            }
          }
          this.dataFeeder.addInitializable(this.initializable);
       }
@@ -270,6 +279,10 @@ public abstract class LaunchMechanism extends SystemComponent{
          if(this.dataFeeder == null){
             int hn = this.holdNumber;
             this.dataFeeder = new LaunchMechanismDataFeeder(hn);
+            if(this.rocket != null){
+               System.out.println("Line 282");
+               this.dataFeeder.addRocket(this.rocket);
+            }
          }
          this.dataFeeder.addInitializable(this.initializable);
          this.dataFeeder.setStateSubstate(this.stateSubstate);
