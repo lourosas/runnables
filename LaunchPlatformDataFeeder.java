@@ -45,6 +45,7 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
    private LaunchPlatformData      _calcLaunchPlatformData;
    private LaunchStateSubstate     _stateSubstate;
    private Object                  _obj;  //Threading
+   private Rocket                  _rocket;
    private Thread                  _t0;
 
    {
@@ -66,6 +67,7 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
       _calcLaunchPlatformData  = null;
       _stateSubstate           = null;
       _obj                     = null;
+      _rocket                  = null;
       _t0                      = null;
    };
 
@@ -73,17 +75,41 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
    ///
    ///
    ///
-   public LaunchPlatformDataFeeder(){}
+   public LaunchPlatformDataFeeder(Rocket rckt){
+      this.setUpRocket(rckt);
+      this.setUpThread();
+   }
 
    ///////////////////////////Public Methods//////////////////////////
 
    //////////////////////////Private Methods//////////////////////////
+   ///
+   ///
+   ///
+   private void setUpRocket(Rocket rckt){
+      if(rckt != null){
+         this._rocket = rckt;
+      }
+   }
+
+   //
+   //
+   //
+   private void setUpThread(){
+      this._obj = new Object();
+      this._t0  = new Thread(this);
+      this._t0.start();
+   }
 
    ////////////////DataFeeder Interface Implementation////////////////
    ///
    ///
    ///
-   public void addInitializable(Initializable init){}
+   public void addInitializable(Initializable init){
+      if(init != null){
+         this._initializable = init;
+      }
+   }
 
    //
    //
@@ -95,7 +121,11 @@ public class LaunchPlatformDataFeeder implements DataFeeder, Runnable{
    //
    //
    //
-   public void setStateSubstate(LaunchStateSubstate state){}
+   public void setStateSubstate(LaunchStateSubstate state){
+      if(state != null){
+         this._stateSubstate = state;
+      }
+   }
 
    /////////////////Runnable Interface Implementation/////////////////
    ///

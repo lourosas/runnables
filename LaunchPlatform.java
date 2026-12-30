@@ -32,6 +32,9 @@ public abstract class LaunchPlatform extends SystemComponent{
    public void addRocket(Rocket rckt){
       if(rckt != null){
          this.rocket = rckt;
+         this.dataFeeder = new LaunchPlatformDataFeeder(this.rocket);
+         this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
          try{
             Iterator<LaunchMechanism> it = null;
             it = this.mechanisms.iterator();
@@ -259,9 +262,14 @@ public abstract class LaunchPlatform extends SystemComponent{
       super.setInitializable(init);
       if(this.isSimulation){
          if(this.dataFeeder == null){
-            this.dataFeeder = new LaunchPlatformDataFeeder();
+            Rocket rckt = this.rocket;
+            this.dataFeeder = new LaunchPlatformDataFeeder(rckt);
          }
          this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
+      else{
+         this.dataFeeder = null;
       }
    }
 
@@ -280,10 +288,14 @@ public abstract class LaunchPlatform extends SystemComponent{
       catch(NullPointerException npe){ npe.printStackTrace(); }
       if(this.isSimulation && this.initializable != null){
          if(this.dataFeeder == null){
-            this.dataFeeder = new LaunchPlatformDataFeeder();
+            Rocket rckt = this.rocket;
+            this.dataFeeder = new LaunchPlatformDataFeeder(rckt);
          }
          this.dataFeeder.addInitializable(this.initializable);
          this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
+      else{
+         this.dataFeeder = null;
       }
    }
 
