@@ -53,6 +53,8 @@ Runnable{
    private int                     _timerCompare;
    private double                  _lowerLimitAngle;
    private double                  _upperLimitAngle;
+   private double                  _lowerLimitTension;
+   private double                  _upperLimitTension;
    private double                  _lowerLimitWeight;
    private double                  _upperLimitWeight;
 
@@ -83,6 +85,8 @@ Runnable{
       _timerCompare            = -1;
       _lowerLimitAngle         = Double.NaN;
       _upperLimitAngle         = Double.NaN;
+      _lowerLimitTension       = Double.NaN;
+      _upperLimitTension       = Double.NaN;
       _lowerLimitWeight        = Double.NaN;
       _upperLimitWeight        = Double.NaN;
       _number                  = -1;
@@ -96,6 +100,7 @@ Runnable{
       this.setUpNumber(number);
       this.setUpRocket(rckt);
       this.setUpThread();
+      this.setLimits();
    }
 
    ///////////////////////////Public Methods//////////////////////////
@@ -104,7 +109,47 @@ Runnable{
    ///
    ///
    ///
-   private void setLimits(){}
+   private void setLimits(){
+      double angle             = Double.NaN;
+      double tol               = Double.NaN;
+      double weight            = Double.NaN;
+      double tension           = Double.NaN;
+      LaunchMechanismData data = null;
+      RocketData rdata         = null;
+      if(this._stateSubstate != null){
+         try{
+            LaunchMechanismData d = null;
+            d =(LaunchMechanismData)this._initializable.initialized();
+            data = d;
+            //If _rocket is null, will throw an Exception
+            rdata = (RocketData)this._rocket.initializationStatus();
+            if(this._stateSubstate.state() == INIT){
+               weight = rdata.emptyWeight();
+            }
+         }
+         catch(ClassCastException cce){
+            cce.printStackTrace();
+            System.exit(1);
+         }
+         catch(NullPointerException npe){
+            rdata  = null;
+            weight = 0;
+         }
+         if(this._stateSubstate.state() == INIT){
+            //In INIT, set the data every 12 seconds
+            this._timerCompare = 10000;
+         }
+         angle = data.angle();
+         tol   = data.tolerance();
+         this._lowerLimitAngle   = tol*angle;
+         this._upperLimitAngle   = (2-tol)*angle;
+         tension = weight/Math.sin(Math.toRadians(angle));
+         this._lowerLimitWeight  = tol*weight; 
+         this._upperLimitWeight  = (weight==0)?0.001:(2-tol)*weight;
+         this._lowerLimitTension = tol*tension;
+         this._upperLimitTension = (tension==0)?0.001:(2-tol)*tension;
+      }
+   }
 
    ///
    ///
@@ -130,6 +175,19 @@ Runnable{
       this._obj = new Object();
       this._t0  = new Thread(this);
       this._t0.start();
+   }
+
+   //
+   //
+   //
+   private double setWeight(){
+      double weight = Double.NaN;    
+      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+      System.out.println("<<<<<<<<<<<<<<<setWeight()<<<<<<<<<<<<<<");
+      System.out.println(this._lowerLimitWeight);
+      System.out.println(this._upperLimitWeight);
+      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+      return weight;
    }
 
    ////////////////DataFeeder Interface Implementation////////////////
@@ -158,6 +216,7 @@ Runnable{
    public void setStateSubstate(LaunchStateSubstate state){
       if(state != null){
          this._stateSubstate = state;
+         this.setLimits();
       }
    }
    
@@ -168,10 +227,20 @@ Runnable{
    public void run(){
       boolean check   = false;
       int     counter = 0;
-      int     compare = -1;
       try{
          while(true){
-            this.setLimits();
+            int compare = this._timerCompare;
+            if((compare > 0) && (counter++%compare == 0)){
+               check   = true;
+               counter = 1;
+            }
+            if(check){
+               //Check Weight
+               double weight = this.setWeight();
+               //Check Arm Tension
+               //Check Hold Angle
+               check = false;
+            }
             Thread.sleep(1);
          }
       }
