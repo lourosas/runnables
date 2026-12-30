@@ -92,8 +92,9 @@ Runnable{
    //
    //
    //
-   public LaunchMechanismDataFeeder(int holdNumber){
-      this.setUpNumber(holdNumber);
+   public LaunchMechanismDataFeeder(int number, Rocket rckt){
+      this.setUpNumber(number);
+      this.setUpRocket(rckt);
       this.setUpThread();
    }
 
@@ -113,6 +114,15 @@ Runnable{
       this._number = armNumber < 0 ? -1 : armNumber;
    }
 
+   //
+   //
+   //
+   private void setUpRocket(Rocket rckt){
+      if(rckt != null){
+         this._rocket = rckt;
+      }
+   }
+
    ///
    ///
    ///
@@ -127,17 +137,8 @@ Runnable{
    ///
    ///
    public void addInitializable(Initializable init){
-      this._initializable = init;
-   }
-
-   ///
-   ///
-   ///
-   public void addRocket(Rocket rckt){
-      if(this._rocket == null){
-         this._rocket = rckt;
-         System.out.println(this._rocket);
-         System.exit(0);
+      if(init != null){
+         this._initializable = init;
       }
    }
 
@@ -154,7 +155,11 @@ Runnable{
    //
    //
    //
-   public void setStateSubstate(LaunchStateSubstate state){}
+   public void setStateSubstate(LaunchStateSubstate state){
+      if(state != null){
+         this._stateSubstate = state;
+      }
+   }
    
    /////////////////Runnable Interface Implementation/////////////////
    ///

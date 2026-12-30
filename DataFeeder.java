@@ -25,7 +25,6 @@ import rosas.lou.clock.*;
 
 public interface DataFeeder{
    public void addInitializable(Initializable init);
-   public void addRocket(Rocket rckt);
    public Object monitor();
    public void setStateSubstate(LaunchStateSubstate cond);
 }

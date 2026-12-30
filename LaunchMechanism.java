@@ -40,9 +40,11 @@ public abstract class LaunchMechanism extends SystemComponent{
    public void addRocket(Rocket rckt){
       if(rckt != null){
          this.rocket = rckt;
-         if(this.isSimulation && this.dataFeeder != null){
-            this.dataFeeder.addRocket(rckt);
-         }
+         int hn = this.holdNumber;
+         Rocket rkt = this.rocket;
+         this.dataFeeder = new LaunchMechanismDataFeeder(hn,rkt);
+         this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
       }
    }
 
@@ -257,13 +259,14 @@ public abstract class LaunchMechanism extends SystemComponent{
       if(this.isSimulation){
          if(this.dataFeeder == null){
             int hn = this.holdNumber;
-            this.dataFeeder = new LaunchMechanismDataFeeder(hn);
-            if(this.rocket != null){
-               System.out.println("Line 261");
-               this.dataFeeder.addRocket(this.rocket);
-            }
+            Rocket rckt = this.rocket;
+            this.dataFeeder = new LaunchMechanismDataFeeder(hn,rckt);
          }
          this.dataFeeder.addInitializable(this.initializable);
+         this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
+      else{
+         this.dataFeeder = null;
       }
    }
 
@@ -278,14 +281,14 @@ public abstract class LaunchMechanism extends SystemComponent{
          //Set the State Substate to the Data Feeder
          if(this.dataFeeder == null){
             int hn = this.holdNumber;
-            this.dataFeeder = new LaunchMechanismDataFeeder(hn);
-            if(this.rocket != null){
-               System.out.println("Line 282");
-               this.dataFeeder.addRocket(this.rocket);
-            }
+            Rocket rckt = this.rocket;
+            this.dataFeeder = new LaunchMechanismDataFeeder(hn,rckt);
          }
          this.dataFeeder.addInitializable(this.initializable);
          this.dataFeeder.setStateSubstate(this.stateSubstate);
+      }
+      else{
+         this.dataFeeder = null;
       }
    }
 
@@ -295,6 +298,18 @@ public abstract class LaunchMechanism extends SystemComponent{
    ///
    protected void setMonitorable(){
       this.setMonitorable(new LaunchMechanismMonitorable());
+   }
+
+   //////////////////StateMutable Interface Overrides/////////////////
+   ///
+   ///
+   ///
+   public void setStateSubstate(LaunchStateSubstate ss){
+      super.setStateSubstate(ss);
+      try{
+         this.dataFeeder.setStateSubstate(ss);
+      }
+      catch(NullPointerException npe){}
    }
 }
 //////////////////////////////////////////////////////////////////////
