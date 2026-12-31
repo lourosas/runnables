@@ -136,7 +136,7 @@ Runnable{
             weight = 0;
          }
          if(this._stateSubstate.state() == INIT){
-            //In INIT, set the data every 12 seconds
+            //In INIT, set the data every 10 seconds
             this._timerCompare = 10000;
          }
          angle = data.angle();
@@ -182,12 +182,53 @@ Runnable{
    //
    private double setWeight(){
       double weight = Double.NaN;    
-      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-      System.out.println("<<<<<<<<<<<<<<<setWeight()<<<<<<<<<<<<<<");
-      System.out.println(this._lowerLimitWeight);
-      System.out.println(this._upperLimitWeight);
-      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-      return weight;
+      double ll = this._lowerLimitWeight;
+      double ul = this._upperLimitWeight;
+      boolean found = false;
+      Random random = new Random();
+      while(!found){
+         //Check to see if the Rocket is loaded
+         //MUST DIVIDE THE LIMITS by 4!!!
+         if(this._rocket == null){
+            weight = ll + (random.nextDouble());
+         }
+         else{
+            RocketData rdata = null;
+            double tempWeight = Double.NaN;
+            try{
+               rdata = (RocketData)this._rocket.monitor();
+               tempWeight = rdata.calculatedWeight();
+               synchronized(this._obj){
+                  weight=tempWeight+(random.nextDouble())*tempWeight;
+               }
+            }
+            catch(NullPointerException npe){
+               rdata=(RocketData)this._rocket.initializationStatus();
+               tempWeight = rdata.emptyWeight();
+               synchronized(this._obj){
+                  weight = tempWeight + (random.nextDouble());
+               }
+            }
+            if(weight >= ll && weight <= ul){
+               found = true;
+            }
+         }
+      }
+      try{
+         LaunchMechanismData lmd = null;
+         lmd = (LaunchMechanismData)this._initializable.initialized();
+         double holds = (double)lmd.holds();
+         synchronized(this._obj){
+            weight /= holds;
+         }
+      }
+      catch(ClassCastException cce){
+         System.out.println(cce);
+         System.exit(1);
+      }
+      synchronized(this._obj){
+         return weight;
+      }
    }
 
    ////////////////DataFeeder Interface Implementation////////////////
@@ -236,7 +277,10 @@ Runnable{
             }
             if(check){
                //Check Weight
+               System.out.println("WHAT THE FUCK!!!");
                double weight = this.setWeight();
+               System.out.println(weight);
+               System.out.println("THE FUCK?");
                //Check Arm Tension
                //Check Hold Angle
                check = false;
