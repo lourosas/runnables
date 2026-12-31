@@ -109,6 +109,25 @@ Runnable{
    ///
    ///
    ///
+   private double setHoldAngle(){
+      double angle  = Double.NaN;
+      double ll     = this._lowerLimitAngle;
+      double ul     = this._upperLimitAngle;
+      boolean found = false;
+      Random random = new Random();
+      int    seed   = 90;//Between 0 and 90 Degrees
+      while(!found){
+         angle = random.nextInt(seed) + random.nextDouble();
+         if(angle >= ll && angle <= ul){
+            found = true;
+         }
+      }
+      return angle;
+   }
+
+   ///
+   ///
+   ///
    private void setLimits(){
       double angle             = Double.NaN;
       double tol               = Double.NaN;
@@ -139,8 +158,8 @@ Runnable{
             //In INIT, set the data every 10 seconds
             this._timerCompare = 10000;
          }
-         angle = data.angle();
-         tol   = data.tolerance();
+         angle                   = data.angle();
+         tol                     = data.tolerance();
          this._lowerLimitAngle   = tol*angle;
          this._upperLimitAngle   = (2-tol)*angle;
          tension = weight/Math.sin(Math.toRadians(angle));
@@ -182,36 +201,36 @@ Runnable{
    //
    private double setWeight(){
       double weight = Double.NaN;    
-      double ll = this._lowerLimitWeight;
-      double ul = this._upperLimitWeight;
+      double ll     = this._lowerLimitWeight;
+      double ul     = this._upperLimitWeight;
       boolean found = false;
       Random random = new Random();
       while(!found){
          //Check to see if the Rocket is loaded
-         //MUST DIVIDE THE LIMITS by 4!!!
-         if(this._rocket == null){
-            weight = ll + (random.nextDouble());
-         }
-         else{
-            RocketData rdata = null;
-            double tempWeight = Double.NaN;
-            try{
-               rdata = (RocketData)this._rocket.monitor();
-               tempWeight = rdata.calculatedWeight();
-               synchronized(this._obj){
-                  weight=tempWeight+(random.nextDouble())*tempWeight;
-               }
+         //MUST DIVIDE THE LIMITS by the number of holds!!!
+         RocketData rdata = null;
+         double tempWeight = Double.NaN;
+         try{
+            rdata = (RocketData)this._rocket.monitor();
+            tempWeight = rdata.calculatedWeight();
+            synchronized(this._obj){
+               weight=tempWeight+(random.nextDouble())*tempWeight;
             }
-            catch(NullPointerException npe){
+         }
+         catch(NullPointerException npe){
+            try{
                rdata=(RocketData)this._rocket.initializationStatus();
                tempWeight = rdata.emptyWeight();
-               synchronized(this._obj){
-                  weight = tempWeight + (random.nextDouble());
-               }
             }
-            if(weight >= ll && weight <= ul){
-               found = true;
+            catch(NullPointerException npe2){
+               tempWeight = ll;
             }
+            synchronized(this._obj){
+               weight = tempWeight + (random.nextDouble());
+            }
+         }
+         if(weight >= ll && weight <= ul){
+            found = true;
          }
       }
       try{
@@ -277,12 +296,13 @@ Runnable{
             }
             if(check){
                //Check Weight
-               System.out.println("WHAT THE FUCK!!!");
-               double weight = this.setWeight();
-               System.out.println(weight);
-               System.out.println("THE FUCK?");
-               //Check Arm Tension
+               double w = this.setWeight();
                //Check Hold Angle
+               double ha = this.setHoldAngle();
+               System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+               System.out.println("FUCK: "+ha);
+               System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+               //Check Arm Tension
                check = false;
             }
             Thread.sleep(1);
