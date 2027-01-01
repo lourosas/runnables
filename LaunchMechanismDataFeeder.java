@@ -170,17 +170,63 @@ Runnable{
       }
    }
 
+   //Weight, Hold Andle, Tension
+   //
+   //
+   private void setMeasuredData(double w, double ha, double ten){
+      LaunchMechanismData ld = null;
+      try{
+         ld = (LaunchMechanismData)this._initializable.initialized();
+         int hds    = ld.holds();
+         int num    = this._number;
+         double tol = ld.tolerance();
+         LaunchMechanismData lmd = null;
+         lmd = new GenericLaunchMechanismData(ha,//Hold Angle
+                                              null, //Error
+                                              false,//Is Error
+                                              hds,  //Holds
+                                              w,    //Measured Weight
+                                              num,  //Number
+                                              ten,  //Tension
+                                              tol); //Tolerance
+         synchronized(this._obj){
+            this._calcLaunchMechanismData = lmd;
+System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+System.out.println("FUCK");
+System.out.println(this._calcLaunchMechanismData);
+System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+         }
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+   }
+
    //
    //
    //
    private double setTension(double weight, double angle){
+      boolean found  = false;
+      double holds   = Double.NaN;
       double tension = Double.NaN;
-      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-      System.out.println("FUCK: "+weight+", "+angle);
-      System.out.println(Math.toRadians(angle));
-      System.out.println(Math.sin(Math.toRadians(angle)));
-      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-      
+      try{
+         LaunchMechanismData lmd = null;
+         lmd = (LaunchMechanismData)this._initializable.initialized();
+         holds = (double)lmd.holds();
+      }
+      catch(ClassCastException cce){
+         cce.printStackTrace();
+         System.exit(1);
+      }
+      double ll = this._lowerLimitTension/holds;
+      double ul = this._upperLimitTension/holds;
+      while(!found){
+         tension = (weight/Math.sin(Math.toRadians(angle)));
+         if(tension >= ll && tension <= ul){
+            found = true;
+         }
+      }
       return tension;
    }
 
@@ -315,6 +361,7 @@ Runnable{
                double ha = this.setHoldAngle();
                //Check Arm Tension
                double ten = this.setTension(w, ha);
+               this.setMeasuredData(w,ha,ten);
                check = false;
             }
             Thread.sleep(1);
