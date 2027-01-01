@@ -170,6 +170,20 @@ Runnable{
       }
    }
 
+   //
+   //
+   //
+   private double setTension(double weight, double angle){
+      double tension = Double.NaN;
+      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+      System.out.println("FUCK: "+weight+", "+angle);
+      System.out.println(Math.toRadians(angle));
+      System.out.println(Math.sin(Math.toRadians(angle)));
+      System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+      
+      return tension;
+   }
+
    ///
    ///
    ///
@@ -299,10 +313,8 @@ Runnable{
                double w = this.setWeight();
                //Check Hold Angle
                double ha = this.setHoldAngle();
-               System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-               System.out.println("FUCK: "+ha);
-               System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
                //Check Arm Tension
+               double ten = this.setTension(w, ha);
                check = false;
             }
             Thread.sleep(1);
