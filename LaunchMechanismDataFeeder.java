@@ -191,10 +191,6 @@ Runnable{
                                               tol); //Tolerance
          synchronized(this._obj){
             this._calcLaunchMechanismData = lmd;
-System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
-System.out.println("FUCK");
-System.out.println(this._calcLaunchMechanismData);
-System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
          }
       }
       catch(ClassCastException cce){
@@ -327,7 +323,10 @@ System.out.println("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
       //Check Weight
       //Check Arm Tension
       //Check Hold Angle
-      return null;
+      //Will allow the thread to set the Launch Mechanism Data...
+      synchronized(this._obj){
+         return this._calcLaunchMechanismData;
+      }
    }
 
    //
