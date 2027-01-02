@@ -53,7 +53,7 @@ public abstract class LaunchMechanism extends SystemComponent{
    ///
    ///
    protected void alertSubscribers(){
-      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       System.out.println("Launch Mechanism:  alertSubscribers()");
       try{
          LaunchMechanismData lmd = null;
@@ -74,14 +74,14 @@ public abstract class LaunchMechanism extends SystemComponent{
          cce.printStackTrace();
          System.exit(1);
       }
-      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
    //
    //
    //
    protected void checkErrors(){
-      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       System.out.println("Launch Mechanism:  checkErrors()");
       //Check Weight
       //Check Tension on the Arm
@@ -90,21 +90,33 @@ public abstract class LaunchMechanism extends SystemComponent{
       double ul       = Double.NaN;
       String error    = null;
       String pubError = null;
-      this.setLimits();
+      //this.setLimits();
       ll = this.lowerLimitWeight;
       ul = this.upperLimitWeight;
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
+      System.out.println(ll);
+      System.out.println(ul);
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       error = this.checkWeight(ll, ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       ll = this.lowerLimitTension;
       ul = this.upperLimitTension;
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
+      System.out.println(ll);
+      System.out.println(ul);
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       error = this.checkTension(ll, ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
       }
       ll = this.lowerLimitAngle;
       ul = this.upperLimitAngle;
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
+      System.out.println(ll);
+      System.out.println(ul);
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
       error = this.checkHoldAngle(ll, ul);
       if(error != null){
          pubError = (pubError != null) ? pubError+"\n"+error : error;
@@ -118,7 +130,7 @@ public abstract class LaunchMechanism extends SystemComponent{
          }
          catch(NullPointerException npe){}
       }
-      System.out.println("++++++++++++++++++++++++++++++++++++++++++");
+      System.out.println("+++++++++++++++++++++++++++++++++++++++++");
    }
 
    //
@@ -310,6 +322,7 @@ public abstract class LaunchMechanism extends SystemComponent{
          this.dataFeeder.setStateSubstate(ss);
       }
       catch(NullPointerException npe){}
+      this.setLimits();
    }
 }
 //////////////////////////////////////////////////////////////////////
